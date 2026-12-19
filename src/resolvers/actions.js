@@ -13,9 +13,9 @@ export function makeActions({ readIssue, canEdit, load, save, llm, modelName = (
     const [issue, record, editable] = await Promise.all([readIssue(issueId), load(issueId), canEdit(issueId)]);
     const live = splitRequirements(issue.descriptionText);
     const scope = computeScope(record, live);
-    const current = record?.classifiedAt ? new Map(record.lines.map(l => [l.hash, l])) : new Map();
+    const current = record?.classifiedAt ? new Map(record.lines.map(l => [l.id, l])) : new Map();
     const rows = live.map(l => {
-      const c = current.get(l.hash);
+      const hit = current.get(l.id); const c = hit && hit.hash === l.hash ? hit : null;
       return { id: l.id, hash: l.hash, text: l.text, label: c?.label || null, reason: c?.reason || null,
         valueChange: c?.valueChange || null, decision: c ? record.decisions?.[l.hash]?.decision || null : null };
     });
@@ -54,6 +54,10 @@ export function makeActions({ readIssue, canEdit, load, save, llm, modelName = (
         result = await classify({ request: record.request, lines }, { llm, deadlineMs });
       } catch {
         result = { status: 'not_checked', results: [], error: 'The AI check failed.' };
+      }
+      const latest = await load(issueId);
+      if (latest?.requestHash !== record.requestHash || (latest?.rev || 0) !== (record.rev || 0)) {
+        throw new Error('The request changed while checking. Check again.');
       }
       const next = withClassification(record, { lines, descriptionText: issue.descriptionText, result, now: now() });
       next.model = result.status === 'ok' ? modelName() : null;

@@ -162,4 +162,32 @@ test('duplicate lines are handled and both need approval', async () => {
   assert.equal(s.rows.length, 2);
   await w.actions.decide('10001', { hash: s.rows[0].hash, decision: 'approved' }, 'owner');
   assert.equal((await w.mcp({ issueKey: 'ASK-1' })).approved.length, 2);
+  w.issue.descriptionText += '\nAdmins receive a weekly email';
+  const after = await w.mcp({ issueKey: 'ASK-1' });
+  assert.equal(after.status, 'stale');
+  assert.equal(after.approved.length, 2);
+});
+
+test('approvals do not survive a changed request', async () => {
+  const w = world();
+  await w.actions.saveRequest('10001', { request: REQUEST });
+  let s = await w.actions.check('10001');
+  await w.actions.decide('10001', { hash: s.rows.find(r => r.label === 'ADDED').hash, decision: 'approved' }, 'owner');
+  await w.actions.saveRequest('10001', { request: 'CSV export only, nothing else.' });
+  s = await w.actions.check('10001');
+  assert.equal(s.status, 'pending');
+});
+
+test('a dropped line stays withheld even if a recheck calls it REWORDED', async () => {
+  let flip = false;
+  const w = world({ model: async m => JSON.stringify({ results: JSON.parse(m[1].content).lines.map(l => ({
+    id: l.id, label: /weekly/.test(l.text) && !flip ? 'ADDED' : 'REWORDED', reason: 'x' })) }) });
+  await w.actions.saveRequest('10001', { request: REQUEST });
+  const s = await w.actions.check('10001');
+  await w.actions.decide('10001', { hash: s.rows.find(r => r.label === 'ADDED').hash, decision: 'dropped' }, 'owner');
+  flip = true;
+  await w.actions.check('10001');
+  const scope = await w.mcp({ issueKey: 'ASK-1' });
+  assert.ok(scope.withheld.some(x => x.why === 'dropped'));
+  assert.equal(scope.approved.length, 2);
 });

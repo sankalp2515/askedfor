@@ -15,7 +15,7 @@ export function withRequest(record, request) {
   const requestHash = sha(text);
   if (record && record.requestHash === requestHash) return record;
   return { request: text, requestHash, classifiedAt: null, descriptionHash: null,
-    lines: [], decisions: record?.decisions || {} };
+    lines: [], decisions: {}, rev: (record?.rev || 0) + 1 };
 }
 
 // Store a classify() result against the lines it was run on.
@@ -61,21 +61,22 @@ export function computeScope(record, liveLines) {
     return { ...base, status: 'not_checked', approved: [],
       withheld: liveLines.map(l => ({ id: l.id, text: l.text, why: 'not_checked' })) };
   }
-  const checked = new Map(record.lines.map(l => [l.hash, l]));
+  const checked = new Map(record.lines.map(l => [l.id, l]));
   const approved = [], withheld = [];
   let status = 'approved';
   for (const live of liveLines) {
-    const line = checked.get(live.hash);
-    if (!line) {
+    const line = checked.get(live.id);
+    if (!line || line.hash !== live.hash) {
       withheld.push({ id: live.id, text: live.text, why: 'changed_since_check' });
       status = worse(status, 'stale');
       continue;
     }
+    const d = record.decisions?.[live.hash]?.decision;
+    if (d === 'dropped') { withheld.push({ id: live.id, text: live.text, why: 'dropped' }); continue; }
     if (line.label === 'ASKED' || line.label === 'REWORDED') {
       approved.push({ id: live.id, text: live.text });
       continue;
     }
-    const d = record.decisions?.[live.hash]?.decision;
     if (line.label === 'ADDED' && d === 'approved') approved.push({ id: live.id, text: live.text });
     else if (line.label === 'ADDED' && d === 'dropped') withheld.push({ id: live.id, text: live.text, why: 'dropped' });
     else {
