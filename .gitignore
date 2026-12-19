@@ -1,0 +1,7 @@
+# Private planning workspace and agent notes (not part of the app)
+hack/
+AGENTS.md
+# Forge / Node
+node_modules/
+.env
+*.log
