@@ -1,0 +1,58 @@
+modules:
+  jira:issuePanel:
+    - key: askedfor-panel
+      resource: panel
+      resolver:
+        function: panel-resolver
+      render: native
+      title: AskedFor
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:mcp:
+    - key: askedfor-mcp
+      name: AskedFor
+      tools:
+        - get-approved-scope
+  action:
+    - key: get-approved-scope
+      name: Get approved scope
+      function: mcp-scope
+      actionVerb: GET
+      description: >
+        Returns the human-approved scope of a Jira issue: the requirement lines an agent may build,
+        and the lines it must not build yet (added by AI or someone else without approval, dropped,
+        or changed since they were checked). Call this before implementing a Jira ticket and build
+        only the approved lines.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example ASK-12.
+  function:
+    - key: panel-resolver
+      handler: resolvers/index.handler
+      timeoutSeconds: 25
+    - key: mcp-scope
+      handler: mcp/index.getApprovedScope
+  llm:
+    - key: askedfor-llm
+      model:
+        - claude
+resources:
+  - key: panel
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - address: https://generativelanguage.googleapis.com
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/c3f40bc5-af61-41b3-98d7-ec42b332efa4

@@ -5,3 +5,4 @@ AGENTS.md
 node_modules/
 .env
 *.log
+forge-scaffold/
