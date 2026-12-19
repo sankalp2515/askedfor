@@ -1,0 +1,242 @@
+[
+ {
+  "id": "H01",
+  "request": "On the warehouse pick screen let a picker scan a tote barcode instead of typing the tote number. Keep manual entry working. Show the last 5 totes they used, most recent first.",
+  "ticket_requirements": [
+   {
+    "id": "H01-L1",
+    "text": "As part of the handheld picking flow, wire the scanner input into the existing tote assignment step so the operative can populate the tote identifier without having to key the value into the numeric entry control."
+   },
+   {
+    "id": "H01-L2",
+    "text": "Retain the existing keyboard-based route through tote assignment as a supported interaction alongside barcode capture, including for devices where the operator elects to type the identifier."
+   },
+   {
+    "id": "H01-L3",
+    "text": "Surface a picker-specific recent tote list containing the five most recently used tote identifiers, ordered by descending time of use and restricted to activity within the current shift."
+   },
+   {
+    "id": "H01-L4",
+    "text": "For the recents component, use the individual operator's tote usage history as the source of ordering, with the tote they worked with last occupying the first position and a maximum of five entries rendered."
+   },
+   {
+    "id": "H01-L5",
+    "text": "Where a picker returns to a tote that already appears in the recent history, move that tote to the top of the list and collapse the earlier occurrence into the same entry."
+   }
+  ]
+ },
+ {
+  "id": "H02",
+  "request": "Finance admins need a CSV of paid invoices for a date range. Include invoice no, customer name, paid date and amount in cents. Default to the previous calendar month.",
+  "ticket_requirements": [
+   {
+    "id": "H02-L1",
+    "text": "Initialise the reporting period on entry to the export workflow to a rolling lookback of 30 days ending yesterday, with both boundaries available for amendment prior to generating the file."
+   },
+   {
+    "id": "H02-L2",
+    "text": "The extract should resolve to invoices in the paid state for the selected period and emit the invoice reference, customer display name, payment date and monetary amount expressed as an integer number of cents in CSV format."
+   },
+   {
+    "id": "H02-L3",
+    "text": "To keep the synchronous reporting path within acceptable operating limits, validate the submitted date boundaries and display an inline validation message for any reporting window exceeding twelve calendar months."
+   },
+   {
+    "id": "H02-L4",
+    "text": "Expose the download action in the billing workspace for users holding either the Finance Administrator or Accounts Receivable Specialist role, using the existing role checks on the reporting menu."
+   }
+  ]
+ },
+ {
+  "id": "H03",
+  "request": "Text patients a reminder 48 hours before their appointment. Put the clinic name and appointment time in it. Don't send anything for cancelled appointments.",
+  "ticket_requirements": [
+   {
+    "id": "H03-L1",
+    "text": "Create an outbound SMS reminder against each applicable booking using a scheduled dispatch timestamp calculated by subtracting 172,800 seconds from the appointment start timestamp."
+   },
+   {
+    "id": "H03-L2",
+    "text": "At the point the messaging worker picks up the scheduled item, suppress delivery if the booking has been cancelled or the patient has already confirmed attendance through the patient portal."
+   },
+   {
+    "id": "H03-L3",
+    "text": "Render the appointment time in the local time zone of the clinic delivering the appointment, irrespective of the time zone associated with the patient's mobile device."
+   },
+   {
+    "id": "H03-L4",
+    "text": "Populate the patient-facing message body with the name of the clinic associated with the booking and the time at which the patient is due to attend."
+   },
+   {
+    "id": "H03-L5",
+    "text": "For scheduling purposes the reminder job should become eligible for dispatch one and a half days ahead of the booked start time, with cancelled bookings excluded from the outbound queue."
+   }
+  ]
+ },
+ {
+  "id": "H04",
+  "request": "In the course builder, instructors should be able to duplicate a published quiz into the same course as a draft. Copy the questions and answer choices but leave out student attempts.",
+  "ticket_requirements": [
+   {
+    "id": "H04-L1",
+    "text": "Carry the source quiz's question content and associated response options across to the newly created quiz record, keeping learner submission and attempt history attached to the original assessment."
+   },
+   {
+    "id": "H04-L2",
+    "text": "Make the duplication entry point available to instructors against published assessments of type Quiz, with the destination course selector populated from all courses in which the initiating instructor has editing rights."
+   },
+   {
+    "id": "H04-L3",
+    "text": "On completion of the copy operation, persist a separate, unpublished quiz in the source course in draft status so the instructor has an independent assessment to work on."
+   },
+   {
+    "id": "H04-L4",
+    "text": "Handle naming collisions in the course content tree by appending the next available numeric suffix to the generated quiz title, starting with (2) where an existing item has the same title."
+   }
+  ]
+ },
+ {
+  "id": "H05",
+  "request": "Add a low battery banner to the driver app when the phone drops below 15%. It should go away once the phone is charging. Let the driver dismiss it for 20 minutes.",
+  "ticket_requirements": [
+   {
+    "id": "H05-L1",
+    "text": "Treat the device entering a charging state as a signal to clear the active low-power notification from the driver UI, including where the reported battery percentage is still under the warning threshold."
+   },
+   {
+    "id": "H05-L2",
+    "text": "On dismissal, record a suppression expiry against the current warning instance and prevent the banner from being surfaced again for the next 1,800 seconds."
+   },
+   {
+    "id": "H05-L3",
+    "text": "If the application is terminated and subsequently relaunched during a driver's dismissal window, honour the unexpired portion of that window on the new application instance."
+   },
+   {
+    "id": "H05-L4",
+    "text": "Use a strictly less-than comparison against a battery fraction of 0.15 to drive the low-battery banner, with a driver-accessible dismiss action that snoozes the warning for one third of an hour."
+   },
+   {
+    "id": "H05-L5",
+    "text": "Where the operating system returns an unavailable or indeterminate battery reading, retain the last known battery level for up to five minutes before clearing the warning state."
+   }
+  ]
+ },
+ {
+  "id": "H06",
+  "request": "Let channel owners pin up to 3 messages in a private channel. Everyone in the channel should see the pins at the top, newest pin first.",
+  "ticket_requirements": [
+   {
+    "id": "H06-L1",
+    "text": "Provide the pin action in the message overflow menu for channel owners and channel moderators within private channels, subject to the available capacity in the channel's pinned message collection."
+   },
+   {
+    "id": "H06-L2",
+    "text": "Render the channel-level pinned message collection above the conversation stream for the full channel membership, sorting on the timestamp of the pin action in reverse chronological order."
+   },
+   {
+    "id": "H06-L3",
+    "text": "Enforce a channel-wide ceiling of three concurrently pinned messages, with a message eligible for pinning only while it is less than seven days old."
+   },
+   {
+    "id": "H06-L4",
+    "text": "For consistency between the API and the client-side action state, consider the private channel's pin allocation exhausted once four distinct messages are currently pinned."
+   }
+  ]
+ },
+ {
+  "id": "H07",
+  "request": "When a customer returns an item, let the store associate email the return receipt to an address the customer gives them. Show the refund total and the last four digits of the original card on the receipt.",
+  "ticket_requirements": [
+   {
+    "id": "H07-L1",
+    "text": "Introduce a recipient email input in the associate-facing returns flow so the colleague processing the return can capture the destination supplied by the customer at the counter."
+   },
+   {
+    "id": "H07-L2",
+    "text": "Build the payment summary in the emailed receipt from the total amount being refunded and the trailing four digits of the card used to pay for the original purchase."
+   },
+   {
+    "id": "H07-L3",
+    "text": "Enable the associate to initiate receipt delivery to the customer-provided email address from the return transaction, provided the refund has been issued back to the original payment instrument."
+   },
+   {
+    "id": "H07-L4",
+    "text": "On the associate's send action, use the address entered for this return as the recipient of an outbound email containing the corresponding return receipt."
+   }
+  ]
+ },
+ {
+  "id": "H08",
+  "request": "On the incident dashboard give on-call engineers a filter for severity and a filter for owning service. They should be able to use both together. Remember their choices when they come back.",
+  "ticket_requirements": [
+   {
+    "id": "H08-L1",
+    "text": "Persist the selected dashboard criteria against the engineer's account so a selection made on a workstation is also restored when the same engineer opens the dashboard on a different device."
+   },
+   {
+    "id": "H08-L2",
+    "text": "When both dimensions have an active selection, constrain the incident result set to records satisfying the severity criterion and the owning-service criterion in the same query."
+   },
+   {
+    "id": "H08-L3",
+    "text": "Where the persisted service reference can no longer be resolved against the service catalogue, clear that selection and present a non-blocking toast explaining that the saved service is unavailable."
+   },
+   {
+    "id": "H08-L4",
+    "text": "Roll out the severity and service ownership controls to the dashboard experience used by the on-call engineering rotation and the incident communications team, including restoration of each user's previous selections."
+   },
+   {
+    "id": "H08-L5",
+    "text": "Provide independently selectable incident severity and owning service criteria for on-call engineers and rehydrate the engineer's previously chosen filter values on a subsequent visit to the dashboard."
+   }
+  ]
+ },
+ {
+  "id": "H09",
+  "request": "For vacation rentals, let hosts set a minimum stay in nights for each listing. Start new listings at 2 nights. Stop guests from booking a shorter stay and tell them the minimum.",
+  "ticket_requirements": [
+   {
+    "id": "H09-L1",
+    "text": "Seed the minimum-stay field during listing creation with a default occupancy requirement of three consecutive nights, leaving the value editable by the host at listing level."
+   },
+   {
+    "id": "H09-L2",
+    "text": "Expose a host-maintained night count on each vacation rental listing and initialise that count to two for newly created listings before any host override is applied."
+   },
+   {
+    "id": "H09-L3",
+    "text": "At reservation submission, reject a requested stay whose check-out date falls fewer than the configured number of nights after check-in, applying this restriction only to bookings made more than 24 hours ahead of arrival."
+   },
+   {
+    "id": "H09-L4",
+    "text": "If the requested number of overnight stays falls short of the listing's configured floor, prevent the guest from completing the reservation and include the required night count in the feedback presented to them."
+   }
+  ]
+ },
+ {
+  "id": "H10",
+  "request": "Add a bulk action so support agents can mark selected open tickets as resolved. Ask for confirmation first and show how many were resolved afterwards.",
+  "ticket_requirements": [
+   {
+    "id": "H10-L1",
+    "text": "The bulk resolution action should be available to support agents for selected records in Open or Pending Customer status, with the same confirmation step used for either source status."
+   },
+   {
+    "id": "H10-L2",
+    "text": "Interpose a confirmation step between the agent invoking the bulk action and committing the selected open tickets to Resolved, leaving the affected records unchanged if the agent declines."
+   },
+   {
+    "id": "H10-L3",
+    "text": "Include the number of selected open tickets in the confirmation prompt so the agent can review the size of the operation before committing the status change."
+   },
+   {
+    "id": "H10-L4",
+    "text": "For partial completion scenarios, retain the unsuccessful ticket rows in the current selection and provide a retry action that resubmits just those records without requiring the agent to rebuild the selection."
+   },
+   {
+    "id": "H10-L5",
+    "text": "Once processing has finished, surface a completion count derived from the tickets actually transitioned to Resolved by the operation, excluding any selected records for which the transition did not complete."
+   }
+  ]
+ }
+]

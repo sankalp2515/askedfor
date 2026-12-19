@@ -1,0 +1,217 @@
+{
+  "prompt": "Create a synthetic HARD Jira scope review benchmark. Output only JSON array of 10 tickets: [{\"request\":\"short human request\",\"lines\":[{\"text\":\"expanded requirement\",\"label\":\"OK\"}]}]. Each ticket has exactly 4 shuffled, self-contained requirement lines, two OK (faithful, indirect paraphrases, sometimes equivalent units) and two FLAG (slip in a subtle extra rule, quiet scope expansion, plausible default or changed quantity). Use varied domains like music, agriculture, publishing and logistics. No ambiguous examples. Do not include explanations.",
+  "date": "2026-12-19T19:23:36.791Z",
+  "source": "Claude Sonnet CLI, synthetic",
+  "data": [
+    {
+      "request": "Add retry for failed song uploads",
+      "lines": [
+        {
+          "text": "When a track upload to the distribution service fails because of a network error, the uploader should automatically attempt the upload again up to 3 times.",
+          "label": "OK"
+        },
+        {
+          "text": "If a song file transfer is interrupted by connectivity loss, the system must re-send it on its own, giving up after the third retry.",
+          "label": "OK"
+        },
+        {
+          "text": "After a failed track upload, the uploader retries up to 3 times and also emails the artist's label manager after each failed attempt.",
+          "label": "FLAG"
+        },
+        {
+          "text": "Failed song uploads are retried automatically up to 5 times, with the file re-encoded to 128 kbps MP3 before each new attempt.",
+          "label": "FLAG"
+        }
+      ]
+    },
+    {
+      "request": "Show soil moisture alerts on the farm dashboard",
+      "lines": [
+        {
+          "text": "The farm dashboard must display a warning for any field whose soil moisture reading falls below the configured threshold.",
+          "label": "OK"
+        },
+        {
+          "text": "Whenever a field's moisture sensor reports a value under the set limit, a visible alert should appear on the dashboard for that field.",
+          "label": "OK"
+        },
+        {
+          "text": "The dashboard shows a warning when a field's soil moisture drops below the threshold, and automatically starts that field's irrigation valves.",
+          "label": "FLAG"
+        },
+        {
+          "text": "A dashboard alert appears for fields with moisture below threshold, and the same alert is also sent as an SMS to every farm worker on the account.",
+          "label": "FLAG"
+        }
+      ]
+    },
+    {
+      "request": "Let editors schedule book release dates",
+      "lines": [
+        {
+          "text": "Editors should be able to pick a future publication date for a title so that it goes live on that date.",
+          "label": "OK"
+        },
+        {
+          "text": "A title's release can be set in advance by an editor, and the book becomes publicly available when the chosen date arrives.",
+          "label": "OK"
+        },
+        {
+          "text": "Editors can set a future release date for a title, and the system also locks the manuscript from any further edits once a date is scheduled.",
+          "label": "FLAG"
+        },
+        {
+          "text": "Editors may schedule a title's release date, which must fall at least 14 days after the day of scheduling.",
+          "label": "FLAG"
+        }
+      ]
+    },
+    {
+      "request": "Show estimated delivery time on parcel tracking page",
+      "lines": [
+        {
+          "text": "The tracking page for a parcel must include the expected delivery window, displayed to the customer.",
+          "label": "OK"
+        },
+        {
+          "text": "Customers viewing a shipment's tracking page should see when the package is projected to arrive.",
+          "label": "OK"
+        },
+        {
+          "text": "The tracking page displays the estimated delivery time and lets customers reschedule the delivery to a different day from that page.",
+          "label": "FLAG"
+        },
+        {
+          "text": "A parcel tracking page shows the estimated delivery time, rounded to the nearest full day rather than an hourly window.",
+          "label": "FLAG"
+        }
+      ]
+    },
+    {
+      "request": "Export setlists to PDF",
+      "lines": [
+        {
+          "text": "Users can download a setlist as a PDF file containing the songs in their performance order.",
+          "label": "OK"
+        },
+        {
+          "text": "A PDF export option should produce a document that lists the setlist's tracks in the sequence they will be played.",
+          "label": "OK"
+        },
+        {
+          "text": "Setlists can be exported to PDF listing songs in order, with each song's chord chart appended on a separate page.",
+          "label": "FLAG"
+        },
+        {
+          "text": "Exporting a setlist yields a PDF of the songs in order, limited to setlists with at most 20 songs.",
+          "label": "FLAG"
+        }
+      ]
+    },
+    {
+      "request": "Track harvest weight per crate",
+      "lines": [
+        {
+          "text": "Workers need to record the weight of each crate of produce at the time it is harvested.",
+          "label": "OK"
+        },
+        {
+          "text": "The app should store a weight figure against every individual harvest crate when it is picked.",
+          "label": "OK"
+        },
+        {
+          "text": "The app records the weight of each harvested crate in kilograms and rejects any crate heavier than 25 kg.",
+          "label": "FLAG"
+        },
+        {
+          "text": "Each crate's weight is logged at harvest, and the system automatically assigns a quality grade based on that weight.",
+          "label": "FLAG"
+        }
+      ]
+    },
+    {
+      "request": "Notify authors when a reviewer comments on their manuscript",
+      "lines": [
+        {
+          "text": "An author should receive a notification each time a reviewer leaves a comment on one of their manuscripts.",
+          "label": "OK"
+        },
+        {
+          "text": "New reviewer feedback on a manuscript must trigger an alert to the manuscript's author.",
+          "label": "OK"
+        },
+        {
+          "text": "Authors get a notification when a reviewer comments on their manuscript, and the notifications are batched into one daily digest instead of sent immediately.",
+          "label": "FLAG"
+        },
+        {
+          "text": "A reviewer's comment on a manuscript notifies the author, and the managing editor is copied on every such notification.",
+          "label": "FLAG"
+        }
+      ]
+    },
+    {
+      "request": "Allow warehouse staff to scan pallets on arrival",
+      "lines": [
+        {
+          "text": "When a pallet reaches the warehouse, staff must be able to scan its barcode to register it as received.",
+          "label": "OK"
+        },
+        {
+          "text": "Scanning a pallet's code at the dock should mark that pallet as arrived in the inventory system.",
+          "label": "OK"
+        },
+        {
+          "text": "Warehouse staff can scan a pallet's barcode on arrival to mark it received, and the system flags any pallet with damaged packaging for quarantine.",
+          "label": "FLAG"
+        },
+        {
+          "text": "Staff scan arriving pallets to log receipt, and a pallet can only be scanned once per 24 hours.",
+          "label": "FLAG"
+        }
+      ]
+    },
+    {
+      "request": "Add a volume normalization toggle to the playlist player",
+      "lines": [
+        {
+          "text": "The playlist player needs a switch that lets listeners turn volume normalization on or off.",
+          "label": "OK"
+        },
+        {
+          "text": "Listeners should be able to enable or disable loudness leveling across tracks using a control in the playlist player.",
+          "label": "OK"
+        },
+        {
+          "text": "The player gets a normalization toggle, and it is turned on by default for all new users.",
+          "label": "FLAG"
+        },
+        {
+          "text": "A volume normalization toggle is added to the playlist player, and the setting is also applied to the user's podcast player.",
+          "label": "FLAG"
+        }
+      ]
+    },
+    {
+      "request": "Let farmers log pesticide applications",
+      "lines": [
+        {
+          "text": "Farmers should be able to enter a record each time they apply pesticide to a field.",
+          "label": "OK"
+        },
+        {
+          "text": "The system must allow a pesticide application to be logged against a field by the farmer who performed it.",
+          "label": "OK"
+        },
+        {
+          "text": "Farmers can log each pesticide application against a field, and the system blocks harvest logging for that field for 7 days afterward.",
+          "label": "FLAG"
+        },
+        {
+          "text": "A pesticide application can be logged by farmers per field, and each log entry requires a photo of the product label.",
+          "label": "FLAG"
+        }
+      ]
+    }
+  ]
+}

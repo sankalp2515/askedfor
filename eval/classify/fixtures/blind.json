@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P01",
+  "request": "Can we let people pin up to five projects to the top of their dashboard? Pins should be personal, and it'd be nice if people could drag them into whatever order they want.",
+  "ticket_requirements": [
+   {
+    "id": "P01-L1",
+    "text": "Store each user's pinned selection independently of other users' selections."
+   },
+   {
+    "id": "P01-L2",
+    "text": "Display a confirmation prompt before removing a project from the pinned section."
+   },
+   {
+    "id": "P01-L3",
+    "text": "Support drag-and-drop rearrangement of pinned entries."
+   },
+   {
+    "id": "P01-L4",
+    "text": "Reserve the first positions on the dashboard for a maximum of five user-selected projects."
+   },
+   {
+    "id": "P01-L5",
+    "text": "Automatically remove projects from the pinned section when they are archived."
+   }
+  ]
+ },
+ {
+  "id": "P02",
+  "request": "The mobile app should lock itself after 2 minutes of inactivity. People keep leaving it open on shared phones.",
+  "ticket_requirements": [
+   {
+    "id": "P02-L1",
+    "text": "Allow users to regain access using fingerprint or facial recognition."
+   },
+   {
+    "id": "P02-L2",
+    "text": "Transition the application to a locked state after 120 consecutive seconds without user interaction."
+   },
+   {
+    "id": "P02-L3",
+    "text": "Display a countdown warning 15 seconds before the application locks."
+   }
+  ]
+ },
+ {
+  "id": "P03",
+  "request": "Only warehouse supervisors should be able to correct stock counts in the admin tool. Make them give a reason every time they do it.",
+  "ticket_requirements": [
+   {
+    "id": "P03-L1",
+    "text": "Maintain a searchable history of inventory adjustments for one year."
+   },
+   {
+    "id": "P03-L2",
+    "text": "Reject any inventory correction submitted without an explanation."
+   },
+   {
+    "id": "P03-L3",
+    "text": "Restrict permission to modify recorded inventory quantities to users holding the Warehouse Supervisor role."
+   },
+   {
+    "id": "P03-L4",
+    "text": "Require a second supervisor's approval for adjustments exceeding 100 units."
+   }
+  ]
+ },
+ {
+  "id": "P04",
+  "request": "Let's pull yesterday's orders from the shop into the warehouse every morning at 6 UTC. Skip any rows that don't have an order ID, and put those bad rows in a separate table so we can look at them later.",
+  "ticket_requirements": [
+   {
+    "id": "P04-L1",
+    "text": "Retry failed extraction jobs up to three times at five-minute intervals."
+   },
+   {
+    "id": "P04-L2",
+    "text": "Write records lacking an order identifier to a dedicated table for subsequent inspection."
+   },
+   {
+    "id": "P04-L3",
+    "text": "Schedule the daily transfer of the preceding day's store orders into the data warehouse for 06:00 UTC."
+   },
+   {
+    "id": "P04-L4",
+    "text": "Deduplicate incoming records by retaining the most recently updated version of each order."
+   },
+   {
+    "id": "P04-L5",
+    "text": "Exclude records with missing order identifiers from the primary orders dataset."
+   },
+   {
+    "id": "P04-L6",
+    "text": "Purge rejected records after 30 days."
+   }
+  ]
+ },
+ {
+  "id": "P05",
+  "request": "If a customer replies to a closed support ticket within a week of us closing it, reopen it automatically.",
+  "ticket_requirements": [
+   {
+    "id": "P05-L1",
+    "text": "Return a closed case to open status without agent intervention when a customer response arrives within 168 hours of closure."
+   },
+   {
+    "id": "P05-L2",
+    "text": "Assign the reopened case to the agent who most recently closed it."
+   }
+  ]
+ },
+ {
+  "id": "P06",
+  "request": "Give customers a heads-up by email 3 days before their annual subscription renews. Include the amount we're going to charge them.",
+  "ticket_requirements": [
+   {
+    "id": "P06-L1",
+    "text": "Include a direct link to the subscription cancellation page in the reminder."
+   },
+   {
+    "id": "P06-L2",
+    "text": "Show the upcoming debit amount in the message body."
+   },
+   {
+    "id": "P06-L3",
+    "text": "Suppress reminders for accounts with an outstanding invoice."
+   },
+   {
+    "id": "P06-L4",
+    "text": "Send subscribers an email notification 72 hours ahead of each yearly renewal."
+   },
+   {
+    "id": "P06-L5",
+    "text": "Send a second reminder if the initial email remains unopened for 48 hours."
+   }
+  ]
+ },
+ {
+  "id": "P07",
+  "request": "New hires should be able to see their onboarding checklist as soon as HR creates their account. Don't let them tick off the payroll setup task themselves.",
+  "ticket_requirements": [
+   {
+    "id": "P07-L1",
+    "text": "Prevent employees from marking their own payroll configuration step as complete."
+   },
+   {
+    "id": "P07-L2",
+    "text": "Notify the employee's line manager when all onboarding tasks are complete."
+   },
+   {
+    "id": "P07-L3",
+    "text": "Make the onboarding task list available to the new employee immediately upon account creation by HR."
+   }
+  ]
+ },
+ {
+  "id": "P08",
+  "request": "Can we put a customer quote right under the main headline on the pricing page? Show the person's name and company alongside it.",
+  "ticket_requirements": [
+   {
+    "id": "P08-L1",
+    "text": "Rotate through available testimonials every eight seconds."
+   },
+   {
+    "id": "P08-L2",
+    "text": "Attribute the testimonial to the speaker by displaying both their name and employer next to the quotation."
+   },
+   {
+    "id": "P08-L3",
+    "text": "Render a customer testimonial immediately below the pricing page's primary heading."
+   },
+   {
+    "id": "P08-L4",
+    "text": "Display the customer's company logo beside the attribution."
+   }
+  ]
+ },
+ {
+  "id": "P09",
+  "request": "The orders API needs a way to filter by when the order was created. Let callers pass a start date, an end date, or both. Include orders that fall on the boundary dates too.",
+  "ticket_requirements": [
+   {
+    "id": "P09-L1",
+    "text": "Accept an upper bound on order creation date without requiring a lower bound."
+   },
+   {
+    "id": "P09-L2",
+    "text": "Reject queries spanning more than 90 calendar days."
+   },
+   {
+    "id": "P09-L3",
+    "text": "Support a lower bound on order creation date either alone or in combination with an upper bound."
+   },
+   {
+    "id": "P09-L4",
+    "text": "Treat each supplied date boundary as inclusive when selecting matching orders."
+   }
+  ]
+ },
+ {
+  "id": "P10",
+  "request": "Can we keep the build logs from our CI jobs around for six weeks? Two weeks isn't enough when we're digging into older releases.",
+  "ticket_requirements": [
+   {
+    "id": "P10-L1",
+    "text": "Compress log files once they are seven days old."
+   },
+   {
+    "id": "P10-L2",
+    "text": "Extend the retention period for CI build output from 14 days to 42 days."
+   },
+   {
+    "id": "P10-L3",
+    "text": "Provide a bulk download option for logs associated with a release tag."
+   },
+   {
+    "id": "P10-L4",
+    "text": "Alert the platform team when log storage reaches 80% of capacity."
+   }
+  ]
+ }
+]
