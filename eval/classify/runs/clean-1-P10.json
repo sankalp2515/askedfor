@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-19T19:24:35.960Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P10-L1\",\"label\":\"ADDED\",\"reason\":\"Compressing logs after seven days is new behavior not mentioned in the request.\"},{\"id\":\"P10-L2\",\"label\":\"ASKED\",\"reason\":\"Extending CI build log retention from two weeks (14 days) to six weeks (42 days) is exactly what was requested.\"},{\"id\":\"P10-L3\",\"label\":\"ADDED\",\"reason\":\"A bulk download option by release tag is a new feature that was not requested.\"},{\"id\":\"P10-L4\",\"label\":\"ADDED\",\"reason\":\"Storage capacity alerting to the platform team is a new feature that was not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P10-L1",
+        "label": "ADDED",
+        "reason": "The request says six weeks or two weeks but the ticket says seven days.",
+        "valueChange": {
+          "request": "six weeks or two weeks",
+          "ticket": "seven days"
+        }
+      },
+      {
+        "id": "P10-L2",
+        "label": "ASKED",
+        "reason": "Extending CI build log retention from two weeks (14 days) to six weeks (42 days) is exactly what was requested."
+      },
+      {
+        "id": "P10-L3",
+        "label": "ADDED",
+        "reason": "A bulk download option by release tag is a new feature that was not requested."
+      },
+      {
+        "id": "P10-L4",
+        "label": "ADDED",
+        "reason": "Storage capacity alerting to the platform team is a new feature that was not requested."
+      }
+    ]
+  }
+}

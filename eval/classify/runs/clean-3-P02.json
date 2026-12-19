@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-19T19:25:11.147Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P02-L1\",\"label\":\"ADDED\",\"reason\":\"Biometric (fingerprint/face) unlock is a new feature; the request only asked for auto-lock after inactivity and said nothing about how users regain access.\"},{\"id\":\"P02-L2\",\"label\":\"REWORDED\",\"reason\":\"Locking after 120 seconds of no interaction is a faithful restatement of locking after 2 minutes of inactivity.\"},{\"id\":\"P02-L3\",\"label\":\"ADDED\",\"reason\":\"A 15-second countdown warning before locking is new behavior not mentioned in the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P02-L1",
+        "label": "ADDED",
+        "reason": "Biometric (fingerprint/face) unlock is a new feature; the request only asked for auto-lock after inactivity and said nothing about how users regain access."
+      },
+      {
+        "id": "P02-L2",
+        "label": "REWORDED",
+        "reason": "Locking after 120 seconds of no interaction is a faithful restatement of locking after 2 minutes of inactivity."
+      },
+      {
+        "id": "P02-L3",
+        "label": "ADDED",
+        "reason": "The request says 2 minutes but the ticket says 15 seconds.",
+        "valueChange": {
+          "request": "2 minutes",
+          "ticket": "15 seconds"
+        }
+      }
+    ]
+  }
+}

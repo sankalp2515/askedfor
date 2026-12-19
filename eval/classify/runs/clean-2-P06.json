@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-19T19:24:49.311Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P06-L1\",\"label\":\"ADDED\",\"reason\":\"A cancellation page link was not requested; it adds new content to the email.\"},{\"id\":\"P06-L2\",\"label\":\"REWORDED\",\"reason\":\"Showing the debit amount in the message restates the request to include the amount to be charged.\"},{\"id\":\"P06-L3\",\"label\":\"ADDED\",\"reason\":\"Suppressing reminders for accounts with outstanding invoices is a new condition not in the request.\"},{\"id\":\"P06-L4\",\"label\":\"REWORDED\",\"reason\":\"72 hours ahead equals 3 days before, and yearly renewal equals annual subscription renewal.\"},{\"id\":\"P06-L5\",\"label\":\"ADDED\",\"reason\":\"A second reminder after 48 hours unopened is a new behavior not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P06-L1",
+        "label": "ADDED",
+        "reason": "A cancellation page link was not requested; it adds new content to the email."
+      },
+      {
+        "id": "P06-L2",
+        "label": "REWORDED",
+        "reason": "Showing the debit amount in the message restates the request to include the amount to be charged."
+      },
+      {
+        "id": "P06-L3",
+        "label": "ADDED",
+        "reason": "Suppressing reminders for accounts with outstanding invoices is a new condition not in the request."
+      },
+      {
+        "id": "P06-L4",
+        "label": "REWORDED",
+        "reason": "72 hours ahead equals 3 days before, and yearly renewal equals annual subscription renewal."
+      },
+      {
+        "id": "P06-L5",
+        "label": "ADDED",
+        "reason": "The request says 3 days but the ticket says 48 hours.",
+        "valueChange": {
+          "request": "3 days",
+          "ticket": "48 hours"
+        }
+      }
+    ]
+  }
+}

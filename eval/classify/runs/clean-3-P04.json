@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-19T19:25:22.453Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P04-L1\",\"label\":\"ADDED\",\"reason\":\"Retry policy (three attempts, five-minute intervals) was never requested.\"},{\"id\":\"P04-L2\",\"label\":\"ASKED\",\"reason\":\"Request says to put rows without an order ID in a separate table for later review.\"},{\"id\":\"P04-L3\",\"label\":\"ASKED\",\"reason\":\"Request asks for yesterday's shop orders loaded into the warehouse daily at 6 UTC.\"},{\"id\":\"P04-L4\",\"label\":\"ADDED\",\"reason\":\"Deduplication by latest update is new behavior not mentioned in the request.\"},{\"id\":\"P04-L5\",\"label\":\"REWORDED\",\"reason\":\"Skipping rows without an order ID is restated as excluding them from the main dataset.\"},{\"id\":\"P04-L6\",\"label\":\"ADDED\",\"reason\":\"A 30-day purge of rejected records adds a retention rule not requested; the request wanted them kept for later review.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P04-L1",
+        "label": "ADDED",
+        "reason": "Retry policy (three attempts, five-minute intervals) was never requested."
+      },
+      {
+        "id": "P04-L2",
+        "label": "ASKED",
+        "reason": "Request says to put rows without an order ID in a separate table for later review."
+      },
+      {
+        "id": "P04-L3",
+        "label": "ADDED",
+        "reason": "The request says 6 utc but the ticket says 00 utc.",
+        "valueChange": {
+          "request": "6 utc",
+          "ticket": "00 utc"
+        }
+      },
+      {
+        "id": "P04-L4",
+        "label": "ADDED",
+        "reason": "Deduplication by latest update is new behavior not mentioned in the request."
+      },
+      {
+        "id": "P04-L5",
+        "label": "REWORDED",
+        "reason": "Skipping rows without an order ID is restated as excluding them from the main dataset."
+      },
+      {
+        "id": "P04-L6",
+        "label": "ADDED",
+        "reason": "A 30-day purge of rejected records adds a retention rule not requested; the request wanted them kept for later review."
+      }
+    ]
+  }
+}

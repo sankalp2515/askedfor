@@ -1,0 +1,7 @@
+{
+  "source": "Synthetic request expanded by Claude Code CLI, model sonnet",
+  "date": "2026-12-19T19:25:05.177Z",
+  "prompt": "Act as a product manager expanding a short request into a Jira ticket for a developer implementing a pure JavaScript array function. Return only 4-6 concise, concrete, testable bullet requirements, one behavior per line. Include the requested behavior. No headings.",
+  "request": "Filter a list of contacts by a case-insensitive substring of their name.",
+  "ticket": "- Given a list of contacts and a query string, return only contacts whose `name` contains the query as a substring, ignoring letter case (e.g., query \"ann\" matches \"Joanna\" and \"ANNE\").\n- Return a new array containing the matching contact objects in their original order; do not mutate the input array or the contact objects.\n- An empty query string (`\"\"`) returns all contacts (as a new array).\n- Match only against the `name` field; leading/trailing whitespace in the query is not trimmed, so `\" ann\"` requires a literal space before \"ann\".\n- Contacts with a missing, `null`, or non-string `name` are skipped without throwing an error.\n- Return an empty array if no contacts match or if the contacts input is not an array."
+}

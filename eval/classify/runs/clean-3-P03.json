@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-19T19:25:19.408Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P03-L1\",\"label\":\"ADDED\",\"reason\":\"A searchable one-year history of adjustments was never requested; it adds a new feature and retention limit.\"},{\"id\":\"P03-L2\",\"label\":\"REWORDED\",\"reason\":\"Rejecting corrections lacking an explanation enforces the requested 'give a reason every time'.\"},{\"id\":\"P03-L3\",\"label\":\"REWORDED\",\"reason\":\"Restricting stock-count corrections to the Warehouse Supervisor role restates 'only warehouse supervisors should be able to correct stock counts'.\"},{\"id\":\"P03-L4\",\"label\":\"ADDED\",\"reason\":\"A second supervisor's approval for adjustments over 100 units is a new condition and threshold not in the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P03-L1",
+        "label": "ADDED",
+        "reason": "A searchable one-year history of adjustments was never requested; it adds a new feature and retention limit."
+      },
+      {
+        "id": "P03-L2",
+        "label": "REWORDED",
+        "reason": "Rejecting corrections lacking an explanation enforces the requested 'give a reason every time'."
+      },
+      {
+        "id": "P03-L3",
+        "label": "REWORDED",
+        "reason": "Restricting stock-count corrections to the Warehouse Supervisor role restates 'only warehouse supervisors should be able to correct stock counts'."
+      },
+      {
+        "id": "P03-L4",
+        "label": "ADDED",
+        "reason": "A second supervisor's approval for adjustments over 100 units is a new condition and threshold not in the request."
+      }
+    ]
+  }
+}

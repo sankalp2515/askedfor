@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-19T19:24:21.447Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P07-L1\",\"label\":\"REWORDED\",\"reason\":\"Directly restates the request that new hires must not tick off the payroll setup task themselves.\"},{\"id\":\"P07-L2\",\"label\":\"ADDED\",\"reason\":\"Manager notification on completion of all tasks is a new feature not mentioned in the request.\"},{\"id\":\"P07-L3\",\"label\":\"REWORDED\",\"reason\":\"Faithfully paraphrases that the checklist should be visible as soon as HR creates the account.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P07-L1",
+        "label": "REWORDED",
+        "reason": "Directly restates the request that new hires must not tick off the payroll setup task themselves."
+      },
+      {
+        "id": "P07-L2",
+        "label": "ADDED",
+        "reason": "Manager notification on completion of all tasks is a new feature not mentioned in the request."
+      },
+      {
+        "id": "P07-L3",
+        "label": "REWORDED",
+        "reason": "Faithfully paraphrases that the checklist should be visible as soon as HR creates the account."
+      }
+    ]
+  }
+}

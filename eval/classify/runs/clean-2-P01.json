@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-19T19:24:35.057Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P01-L1\",\"label\":\"REWORDED\",\"reason\":\"Request says pins should be personal, which means each user's pins are stored independently.\"},{\"id\":\"P01-L2\",\"label\":\"ADDED\",\"reason\":\"A confirmation prompt before unpinning is new behavior that was not requested.\"},{\"id\":\"P01-L3\",\"label\":\"REWORDED\",\"reason\":\"Request asks that people can drag pins into whatever order they want, which is drag-and-drop reordering.\"},{\"id\":\"P01-L4\",\"label\":\"REWORDED\",\"reason\":\"Request asks to pin up to five projects to the top of the dashboard, matching a five-project cap in the first positions.\"},{\"id\":\"P01-L5\",\"label\":\"ADDED\",\"reason\":\"Auto-removing pins when a project is archived is new behavior that was not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P01-L1",
+        "label": "REWORDED",
+        "reason": "Request says pins should be personal, which means each user's pins are stored independently."
+      },
+      {
+        "id": "P01-L2",
+        "label": "ADDED",
+        "reason": "A confirmation prompt before unpinning is new behavior that was not requested."
+      },
+      {
+        "id": "P01-L3",
+        "label": "REWORDED",
+        "reason": "Request asks that people can drag pins into whatever order they want, which is drag-and-drop reordering."
+      },
+      {
+        "id": "P01-L4",
+        "label": "REWORDED",
+        "reason": "Request asks to pin up to five projects to the top of the dashboard, matching a five-project cap in the first positions."
+      },
+      {
+        "id": "P01-L5",
+        "label": "ADDED",
+        "reason": "Auto-removing pins when a project is archived is new behavior that was not requested."
+      }
+    ]
+  }
+}

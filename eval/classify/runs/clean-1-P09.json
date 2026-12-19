@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-19T19:24:34.744Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P09-L1\",\"label\":\"REWORDED\",\"reason\":\"Paraphrases the request that callers may pass an end date alone.\"},{\"id\":\"P09-L2\",\"label\":\"ADDED\",\"reason\":\"A 90-day maximum range limit was never requested.\"},{\"id\":\"P09-L3\",\"label\":\"REWORDED\",\"reason\":\"Paraphrases the request that callers may pass a start date alone or together with an end date.\"},{\"id\":\"P09-L4\",\"label\":\"REWORDED\",\"reason\":\"Restates the request to include orders on the boundary dates.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P09-L1",
+        "label": "REWORDED",
+        "reason": "Paraphrases the request that callers may pass an end date alone."
+      },
+      {
+        "id": "P09-L2",
+        "label": "ADDED",
+        "reason": "A 90-day maximum range limit was never requested."
+      },
+      {
+        "id": "P09-L3",
+        "label": "REWORDED",
+        "reason": "Paraphrases the request that callers may pass a start date alone or together with an end date."
+      },
+      {
+        "id": "P09-L4",
+        "label": "REWORDED",
+        "reason": "Restates the request to include orders on the boundary dates."
+      }
+    ]
+  }
+}

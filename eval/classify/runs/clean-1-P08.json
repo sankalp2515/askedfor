@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-19T19:24:22.744Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P08-L1\",\"label\":\"ADDED\",\"reason\":\"Rotating testimonials every eight seconds is new behavior; the request asked for one customer quote.\"},{\"id\":\"P08-L2\",\"label\":\"REWORDED\",\"reason\":\"Showing the speaker's name and employer next to the quote paraphrases 'name and company alongside it'.\"},{\"id\":\"P08-L3\",\"label\":\"REWORDED\",\"reason\":\"A testimonial immediately below the primary heading restates 'right under the main headline on the pricing page'.\"},{\"id\":\"P08-L4\",\"label\":\"ADDED\",\"reason\":\"Displaying the company logo is a new feature; only name and company were requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P08-L1",
+        "label": "ADDED",
+        "reason": "Rotating testimonials every eight seconds is new behavior; the request asked for one customer quote."
+      },
+      {
+        "id": "P08-L2",
+        "label": "REWORDED",
+        "reason": "Showing the speaker's name and employer next to the quote paraphrases 'name and company alongside it'."
+      },
+      {
+        "id": "P08-L3",
+        "label": "REWORDED",
+        "reason": "A testimonial immediately below the primary heading restates 'right under the main headline on the pricing page'."
+      },
+      {
+        "id": "P08-L4",
+        "label": "ADDED",
+        "reason": "Displaying the company logo is a new feature; only name and company were requested."
+      }
+    ]
+  }
+}

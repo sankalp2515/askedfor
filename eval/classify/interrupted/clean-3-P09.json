@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-19T19:25:47.768Z",
+  "replies": [
+    "CLI exit 1 You've hit your 5-hour limit · resets 4am (Asia/Kolkata)\n",
+    "CLI exit 1 You've hit your 5-hour limit · resets 4am (Asia/Kolkata)\n"
+  ],
+  "result": {
+    "status": "not_checked",
+    "results": [],
+    "error": "Could not check all requirements."
+  }
+}

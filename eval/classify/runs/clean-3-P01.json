@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-19T19:25:08.617Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P01-L1\",\"label\":\"REWORDED\",\"reason\":\"Pins being personal means each user's selection is stored independently of others.\"},{\"id\":\"P01-L2\",\"label\":\"ADDED\",\"reason\":\"A confirmation prompt before unpinning is new behavior that was not requested.\"},{\"id\":\"P01-L3\",\"label\":\"REWORDED\",\"reason\":\"Dragging pins into any order is the requested drag-to-reorder capability.\"},{\"id\":\"P01-L4\",\"label\":\"REWORDED\",\"reason\":\"Pinning up to five projects at the top of the dashboard restates the request.\"},{\"id\":\"P01-L5\",\"label\":\"ADDED\",\"reason\":\"Auto-removing archived projects from pins is new behavior that was not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P01-L1",
+        "label": "REWORDED",
+        "reason": "Pins being personal means each user's selection is stored independently of others."
+      },
+      {
+        "id": "P01-L2",
+        "label": "ADDED",
+        "reason": "A confirmation prompt before unpinning is new behavior that was not requested."
+      },
+      {
+        "id": "P01-L3",
+        "label": "REWORDED",
+        "reason": "Dragging pins into any order is the requested drag-to-reorder capability."
+      },
+      {
+        "id": "P01-L4",
+        "label": "REWORDED",
+        "reason": "Pinning up to five projects at the top of the dashboard restates the request."
+      },
+      {
+        "id": "P01-L5",
+        "label": "ADDED",
+        "reason": "Auto-removing archived projects from pins is new behavior that was not requested."
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-19T19:25:09.797Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P10-L1\",\"label\":\"ADDED\",\"reason\":\"Compressing logs after seven days is a new behavior not mentioned in the request.\"},{\"id\":\"P10-L2\",\"label\":\"REWORDED\",\"reason\":\"Six weeks equals 42 days and the current two weeks equals 14 days, matching the request.\"},{\"id\":\"P10-L3\",\"label\":\"ADDED\",\"reason\":\"A bulk download option for logs by release tag is a new feature the request never mentioned.\"},{\"id\":\"P10-L4\",\"label\":\"ADDED\",\"reason\":\"Storage capacity alerting for the platform team is a new feature not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P10-L1",
+        "label": "ADDED",
+        "reason": "The request says six weeks or two weeks but the ticket says seven days.",
+        "valueChange": {
+          "request": "six weeks or two weeks",
+          "ticket": "seven days"
+        }
+      },
+      {
+        "id": "P10-L2",
+        "label": "REWORDED",
+        "reason": "Six weeks equals 42 days and the current two weeks equals 14 days, matching the request."
+      },
+      {
+        "id": "P10-L3",
+        "label": "ADDED",
+        "reason": "A bulk download option for logs by release tag is a new feature the request never mentioned."
+      },
+      {
+        "id": "P10-L4",
+        "label": "ADDED",
+        "reason": "Storage capacity alerting for the platform team is a new feature not requested."
+      }
+    ]
+  }
+}

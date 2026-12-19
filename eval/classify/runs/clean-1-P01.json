@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-19T19:24:09.282Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P01-L1\",\"label\":\"REWORDED\",\"reason\":\"Request says pins should be personal, which means each user's pins are stored independently.\"},{\"id\":\"P01-L2\",\"label\":\"ADDED\",\"reason\":\"A confirmation prompt before unpinning is new behavior that was not requested.\"},{\"id\":\"P01-L3\",\"label\":\"ASKED\",\"reason\":\"Request explicitly asks that people can drag pins into their preferred order.\"},{\"id\":\"P01-L4\",\"label\":\"REWORDED\",\"reason\":\"Pinned projects at the top of the dashboard with a maximum of five restates the request.\"},{\"id\":\"P01-L5\",\"label\":\"ADDED\",\"reason\":\"Automatically unpinning archived projects is new behavior that was not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P01-L1",
+        "label": "REWORDED",
+        "reason": "Request says pins should be personal, which means each user's pins are stored independently."
+      },
+      {
+        "id": "P01-L2",
+        "label": "ADDED",
+        "reason": "A confirmation prompt before unpinning is new behavior that was not requested."
+      },
+      {
+        "id": "P01-L3",
+        "label": "ASKED",
+        "reason": "Request explicitly asks that people can drag pins into their preferred order."
+      },
+      {
+        "id": "P01-L4",
+        "label": "REWORDED",
+        "reason": "Pinned projects at the top of the dashboard with a maximum of five restates the request."
+      },
+      {
+        "id": "P01-L5",
+        "label": "ADDED",
+        "reason": "Automatically unpinning archived projects is new behavior that was not requested."
+      }
+    ]
+  }
+}

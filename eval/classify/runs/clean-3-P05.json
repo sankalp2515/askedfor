@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-19T19:25:23.632Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P05-L1\",\"label\":\"REWORDED\",\"reason\":\"Reopening automatically on a customer reply within a week (168 hours) of closure is a faithful restatement of the request.\"},{\"id\":\"P05-L2\",\"label\":\"ADDED\",\"reason\":\"Assigning the reopened case to the agent who last closed it is new behavior not mentioned in the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P05-L1",
+        "label": "REWORDED",
+        "reason": "Reopening automatically on a customer reply within a week (168 hours) of closure is a faithful restatement of the request."
+      },
+      {
+        "id": "P05-L2",
+        "label": "ADDED",
+        "reason": "Assigning the reopened case to the agent who last closed it is new behavior not mentioned in the request."
+      }
+    ]
+  }
+}

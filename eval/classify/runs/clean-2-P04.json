@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-19T19:24:49.427Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P04-L1\",\"label\":\"ADDED\",\"reason\":\"Retry behavior (three attempts, five-minute intervals) was never requested.\"},{\"id\":\"P04-L2\",\"label\":\"REWORDED\",\"reason\":\"Matches putting rows without an order ID into a separate table for later review.\"},{\"id\":\"P04-L3\",\"label\":\"REWORDED\",\"reason\":\"Paraphrases the daily 6 UTC load of yesterday's shop orders into the warehouse.\"},{\"id\":\"P04-L4\",\"label\":\"ADDED\",\"reason\":\"Deduplication by latest updated version is new behavior not requested.\"},{\"id\":\"P04-L5\",\"label\":\"REWORDED\",\"reason\":\"Equivalent to skipping rows that lack an order ID.\"},{\"id\":\"P04-L6\",\"label\":\"ADDED\",\"reason\":\"A 30-day purge of rejected records is a new retention rule not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P04-L1",
+        "label": "ADDED",
+        "reason": "Retry behavior (three attempts, five-minute intervals) was never requested."
+      },
+      {
+        "id": "P04-L2",
+        "label": "REWORDED",
+        "reason": "Matches putting rows without an order ID into a separate table for later review."
+      },
+      {
+        "id": "P04-L3",
+        "label": "ADDED",
+        "reason": "The request says 6 utc but the ticket says 00 utc.",
+        "valueChange": {
+          "request": "6 utc",
+          "ticket": "00 utc"
+        }
+      },
+      {
+        "id": "P04-L4",
+        "label": "ADDED",
+        "reason": "Deduplication by latest updated version is new behavior not requested."
+      },
+      {
+        "id": "P04-L5",
+        "label": "REWORDED",
+        "reason": "Equivalent to skipping rows that lack an order ID."
+      },
+      {
+        "id": "P04-L6",
+        "label": "ADDED",
+        "reason": "A 30-day purge of rejected records is a new retention rule not requested."
+      }
+    ]
+  }
+}

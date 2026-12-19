@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-19T19:25:14.193Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P09-L1\",\"label\":\"REWORDED\",\"reason\":\"Request says callers can pass an end date alone, which is an optional upper bound.\"},{\"id\":\"P09-L2\",\"label\":\"ADDED\",\"reason\":\"A 90-calendar-day maximum range is a new constraint not mentioned in the request.\"},{\"id\":\"P09-L3\",\"label\":\"REWORDED\",\"reason\":\"Request says callers can pass a start date alone or together with an end date.\"},{\"id\":\"P09-L4\",\"label\":\"ASKED\",\"reason\":\"Request explicitly says to include orders on the boundary dates, i.e. inclusive boundaries.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P09-L1",
+        "label": "REWORDED",
+        "reason": "Request says callers can pass an end date alone, which is an optional upper bound."
+      },
+      {
+        "id": "P09-L2",
+        "label": "ADDED",
+        "reason": "A 90-calendar-day maximum range is a new constraint not mentioned in the request."
+      },
+      {
+        "id": "P09-L3",
+        "label": "REWORDED",
+        "reason": "Request says callers can pass a start date alone or together with an end date."
+      },
+      {
+        "id": "P09-L4",
+        "label": "ASKED",
+        "reason": "Request explicitly says to include orders on the boundary dates, i.e. inclusive boundaries."
+      }
+    ]
+  }
+}
