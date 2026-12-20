@@ -36,7 +36,11 @@ export function makeActions({ readIssue, canEdit, load, save, llm, modelName = (
 
   // A check that cannot run must not leave an older result standing.
   async function failCheck(issueId, record, message) {
-    if (record?.classifiedAt) await save(issueId, withoutClassification(record));
+    const latest = await load(issueId);
+    if (!latest || latest.rev !== record.rev || latest.requestHash !== record.requestHash) {
+      throw conflict('Scope changed while checking. Refresh and check again.');
+    }
+    if (latest.classifiedAt) await save(issueId, withoutClassification(latest));
     throw new Error(message);
   }
 
@@ -48,7 +52,9 @@ export function makeActions({ readIssue, canEdit, load, save, llm, modelName = (
       const request = String(payload?.request || '').trim();
       if (!request) throw new Error('Paste the original request first.');
       if (request.length > MAX_REQUEST) throw new Error('The request is too long (5,000 characters max).');
-      await save(issueId, withRequest(await load(issueId), request));
+      const current = await load(issueId);
+      const next = withRequest(current, request);
+      if (next !== current) await save(issueId, next);
       return state(issueId);
     },
 
@@ -74,6 +80,9 @@ export function makeActions({ readIssue, canEdit, load, save, llm, modelName = (
       if (!latest || latest.requestHash !== record.requestHash) {
         throw conflict('The original request changed while checking. Check again.');
       }
+      if (latest.classifiedAt !== record.classifiedAt || latest.descriptionHash !== record.descriptionHash) {
+        throw conflict('Another check finished first. Refresh and check again.');
+      }
       const next = withClassification(latest, { lines, descriptionText: issue.descriptionText, result, now: now() });
       next.model = result.status === 'ok' ? modelName() : null;
       await save(issueId, next);
@@ -84,12 +93,12 @@ export function makeActions({ readIssue, canEdit, load, save, llm, modelName = (
     // out-of-date view is rejected, and the line must still be in the live ticket.
     async decide(issueId, payload, accountId) {
       await requireEdit(issueId);
+      const issue = await readIssue(issueId);
       const record = await load(issueId);
       if (!record?.classifiedAt) throw conflict('This ticket has no current check. Refresh and check again.');
       if (payload?.requestHash !== record.requestHash || payload?.checkedAt !== record.classifiedAt) {
         throw conflict('Someone changed this scope since you opened it. Refreshed: review and decide again.');
       }
-      const issue = await readIssue(issueId);
       const live = splitRequirements(issue.descriptionText).filter(l => l.hash === payload?.hash);
       if (!live.some(l => checkedLineFor(record, l))) {
         throw conflict('That line changed in the ticket since the check. Check again before deciding.');
