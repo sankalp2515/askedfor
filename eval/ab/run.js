@@ -14,7 +14,7 @@ const jobs=[], observations=[];
 const signature={
   search:'solve(contacts, query) with field name',
   orders:'solve(orders, start, end) with fields status and placedAt',
-  recent:'solve(documents) with field lastEditedAt'
+  recent:'solve(documents) with field lastEdited'
 };
 const digest=s=>createHash('sha256').update(s).digest('hex');
 const dir=root+'/runs/'+mode;

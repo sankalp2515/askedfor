@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-20T01:07:52.256Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P07-L1\",\"label\":\"ASKED\",\"reason\":\"Directly states that new hires must not tick off the payroll setup task themselves.\"},{\"id\":\"P07-L2\",\"label\":\"ADDED\",\"reason\":\"Notifying the line manager on completion is a new feature not mentioned in the request.\"},{\"id\":\"P07-L3\",\"label\":\"ASKED\",\"reason\":\"Matches the request that new hires see their checklist as soon as HR creates their account.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P07-L1",
+        "label": "ASKED",
+        "reason": "Directly states that new hires must not tick off the payroll setup task themselves."
+      },
+      {
+        "id": "P07-L2",
+        "label": "ADDED",
+        "reason": "Notifying the line manager on completion is a new feature not mentioned in the request."
+      },
+      {
+        "id": "P07-L3",
+        "label": "ASKED",
+        "reason": "Matches the request that new hires see their checklist as soon as HR creates their account."
+      }
+    ]
+  }
+}

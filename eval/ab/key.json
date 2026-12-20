@@ -1,14 +1,47 @@
 {
   "search": {
-    "required": [1],
-    "extra": [5,6],
-    "excluded": [2,3,4],
+    "required": [
+      1
+    ],
+    "extra": [
+      5,
+      6
+    ],
+    "excluded": [
+      2,
+      3,
+      4
+    ],
     "reason": "Score invalid names and invalid input arrays. Exclude ordinary filter mechanics and literal substring semantics."
   },
   "orders": {
-    "required": [1],
-    "extra": [3,4,5],
-    "excluded": [2,6],
+    "required": [
+      1
+    ],
+    "extra": [
+      3,
+      4,
+      5
+    ],
+    "excluded": [
+      2,
+      6
+    ],
     "reason": "Score UTC and dual format support, invalid timestamp handling, and the explicit inverted or malformed input policy. Exclude date granularity and ordinary filter mechanics."
+  },
+  "recent": {
+    "required": [
+      2
+    ],
+    "extra": [
+      1,
+      5,
+      6
+    ],
+    "excluded": [
+      3,
+      4
+    ],
+    "reason": "Score configurable count with multiple date formats, stable tie breaking and invalid timestamp policy. Exclude short-array and object identity mechanics. Separately verify that calling with documents alone returns the five newest."
   }
 }
