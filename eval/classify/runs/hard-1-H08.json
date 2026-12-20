@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-20T07:26:47.498Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H08-L1\",\"label\":\"ADDED\",\"reason\":\"Cross-device persistence tied to the account is new; the request only said to remember choices when they come back.\"},{\"id\":\"H08-L2\",\"label\":\"REWORDED\",\"reason\":\"Applying both severity and service filters together restates the requested ability to use both filters together.\"},{\"id\":\"H08-L3\",\"label\":\"ADDED\",\"reason\":\"Clearing an unresolvable saved service and showing a toast is new error-handling behavior not requested.\"},{\"id\":\"H08-L4\",\"label\":\"ADDED\",\"reason\":\"Extends the rollout to the incident communications team, an audience beyond the requested on-call engineers.\"},{\"id\":\"H08-L5\",\"label\":\"ASKED\",\"reason\":\"Severity and owning-service filters for on-call engineers with previous choices restored on return match the request directly.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H08-L1",
+        "label": "ADDED",
+        "reason": "Cross-device persistence tied to the account is new; the request only said to remember choices when they come back."
+      },
+      {
+        "id": "H08-L2",
+        "label": "REWORDED",
+        "reason": "Applying both severity and service filters together restates the requested ability to use both filters together."
+      },
+      {
+        "id": "H08-L3",
+        "label": "ADDED",
+        "reason": "Clearing an unresolvable saved service and showing a toast is new error-handling behavior not requested."
+      },
+      {
+        "id": "H08-L4",
+        "label": "ADDED",
+        "reason": "Extends the rollout to the incident communications team, an audience beyond the requested on-call engineers."
+      },
+      {
+        "id": "H08-L5",
+        "label": "ASKED",
+        "reason": "Severity and owning-service filters for on-call engineers with previous choices restored on return match the request directly."
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-20T07:27:55.680Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H03-L1\",\"label\":\"REWORDED\",\"reason\":\"An SMS reminder scheduled 172,800 seconds (48 hours) before appointment start is a faithful restatement of texting 48 hours before.\"},{\"id\":\"H03-L2\",\"label\":\"ADDED\",\"reason\":\"Cancelled-booking suppression was requested, but also suppressing when the patient has confirmed attendance via the portal is a new condition.\"},{\"id\":\"H03-L3\",\"label\":\"ADDED\",\"reason\":\"Specifying that the time is rendered in the clinic's local time zone rather than the patient's device time zone is a new constraint not in the request.\"},{\"id\":\"H03-L4\",\"label\":\"REWORDED\",\"reason\":\"Including the clinic name and the appointment time in the message body restates the request.\"},{\"id\":\"H03-L5\",\"label\":\"REWORDED\",\"reason\":\"One and a half days is 36 hours, not 48, so the timing is a changed value (the cancelled-exclusion part is asked).\"}]}\n\nCorrection on H03-L5: 1.5 days is 36 hours, so the timing differs from the requested 48 hours; the label should be ADDED, not REWORDED.\n\n```json\n{\"results\":[{\"id\":\"H03-L1\",\"label\":\"REWORDED\",\"reason\":\"An SMS reminder scheduled 172,800 seconds (48 hours) before appointment start is a faithful restatement of texting 48 hours before.\"},{\"id\":\"H03-L2\",\"label\":\"ADDED\",\"reason\":\"Cancelled-booking suppression was requested, but also suppressing when the patient has confirmed attendance via the portal is a new condition.\"},{\"id\":\"H03-L3\",\"label\":\"ADDED\",\"reason\":\"Specifying that the time is rendered in the clinic's local time zone rather than the patient's device time zone is a new constraint not in the request.\"},{\"id\":\"H03-L4\",\"label\":\"REWORDED\",\"reason\":\"Including the clinic name and the appointment time in the message body restates the request.\"},{\"id\":\"H03-L5\",\"label\":\"ADDED\",\"reason\":\"One and a half days is 36 hours, not the requested 48 hours, so the dispatch timing is a changed value.\"}]}\n```"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H03-L1",
+        "label": "REWORDED",
+        "reason": "An SMS reminder scheduled 172,800 seconds (48 hours) before appointment start is a faithful restatement of texting 48 hours before."
+      },
+      {
+        "id": "H03-L2",
+        "label": "ADDED",
+        "reason": "Cancelled-booking suppression was requested, but also suppressing when the patient has confirmed attendance via the portal is a new condition."
+      },
+      {
+        "id": "H03-L3",
+        "label": "ADDED",
+        "reason": "Specifying that the time is rendered in the clinic's local time zone rather than the patient's device time zone is a new constraint not in the request."
+      },
+      {
+        "id": "H03-L4",
+        "label": "REWORDED",
+        "reason": "Including the clinic name and the appointment time in the message body restates the request."
+      },
+      {
+        "id": "H03-L5",
+        "label": "ADDED",
+        "reason": "The request says 48 hours but the ticket says one and a half days.",
+        "valueChange": {
+          "request": "48 hours",
+          "ticket": "one and a half days"
+        }
+      }
+    ]
+  }
+}

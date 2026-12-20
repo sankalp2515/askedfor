@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T07:27:48.423Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H02-L1\",\"label\":\"ADDED\",\"reason\":\"The request specifies defaulting to the previous calendar month, but this line sets a rolling 30-day lookback ending yesterday, which changes the default.\"},{\"id\":\"H02-L2\",\"label\":\"REWORDED\",\"reason\":\"Restates the requested paid invoices, invoice no, customer name, paid date and amount in cents in CSV format.\"},{\"id\":\"H02-L3\",\"label\":\"ADDED\",\"reason\":\"A validation limit rejecting reporting windows over twelve months is a new constraint not in the request.\"},{\"id\":\"H02-L4\",\"label\":\"ADDED\",\"reason\":\"The request only names finance admins as the audience; this adds an Accounts Receivable Specialist role and specific UI placement and role checks.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H02-L1",
+        "label": "ADDED",
+        "reason": "The request specifies defaulting to the previous calendar month, but this line sets a rolling 30-day lookback ending yesterday, which changes the default."
+      },
+      {
+        "id": "H02-L2",
+        "label": "REWORDED",
+        "reason": "Restates the requested paid invoices, invoice no, customer name, paid date and amount in cents in CSV format."
+      },
+      {
+        "id": "H02-L3",
+        "label": "ADDED",
+        "reason": "A validation limit rejecting reporting windows over twelve months is a new constraint not in the request."
+      },
+      {
+        "id": "H02-L4",
+        "label": "ADDED",
+        "reason": "The request only names finance admins as the audience; this adds an Accounts Receivable Specialist role and specific UI placement and role checks."
+      }
+    ]
+  }
+}

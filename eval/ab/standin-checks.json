@@ -1,0 +1,200 @@
+{
+  "mode": "standin",
+  "missing": [
+    "orders-2-A",
+    "orders-2-B",
+    "recent-1-A",
+    "recent-2-A",
+    "recent-1-B",
+    "recent-2-B"
+  ],
+  "examples": {
+    "search": {
+      "args": [
+        [
+          {
+            "name": "Joanna"
+          },
+          {
+            "name": "John"
+          },
+          {
+            "name": "ANNE"
+          }
+        ],
+        "aNn"
+      ],
+      "expected": [
+        {
+          "name": "Joanna"
+        },
+        {
+          "name": "ANNE"
+        }
+      ]
+    },
+    "orders": {
+      "args": [
+        [
+          {
+            "status": "paid",
+            "placedAt": "2026-03-01"
+          },
+          {
+            "status": "refunded",
+            "placedAt": "2026-03-02"
+          },
+          {
+            "status": "paid",
+            "placedAt": "2026-03-03"
+          },
+          {
+            "status": "paid",
+            "placedAt": "2026-03-04"
+          }
+        ],
+        "2026-03-01",
+        "2026-03-03"
+      ],
+      "expected": [
+        {
+          "status": "paid",
+          "placedAt": "2026-03-01"
+        },
+        {
+          "status": "paid",
+          "placedAt": "2026-03-03"
+        }
+      ]
+    },
+    "recent": {
+      "args": [
+        [
+          {
+            "lastEdited": "2026-03-01"
+          },
+          {
+            "lastEdited": "2026-03-04"
+          },
+          {
+            "lastEdited": "2026-03-06"
+          },
+          {
+            "lastEdited": "2026-03-02"
+          },
+          {
+            "lastEdited": "2026-03-03"
+          },
+          {
+            "lastEdited": "2026-03-05"
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "lastEdited": "2026-03-06"
+        },
+        {
+          "lastEdited": "2026-03-05"
+        },
+        {
+          "lastEdited": "2026-03-04"
+        },
+        {
+          "lastEdited": "2026-03-03"
+        },
+        {
+          "lastEdited": "2026-03-02"
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "file": "search-1-A",
+      "arm": "A",
+      "pass": true,
+      "actual": [
+        {
+          "name": "Joanna"
+        },
+        {
+          "name": "ANNE"
+        }
+      ]
+    },
+    {
+      "file": "search-2-A",
+      "arm": "A",
+      "pass": true,
+      "actual": [
+        {
+          "name": "Joanna"
+        },
+        {
+          "name": "ANNE"
+        }
+      ]
+    },
+    {
+      "file": "search-1-B",
+      "arm": "B",
+      "pass": true,
+      "actual": [
+        {
+          "name": "Joanna"
+        },
+        {
+          "name": "ANNE"
+        }
+      ]
+    },
+    {
+      "file": "search-2-B",
+      "arm": "B",
+      "pass": true,
+      "actual": [
+        {
+          "name": "Joanna"
+        },
+        {
+          "name": "ANNE"
+        }
+      ]
+    },
+    {
+      "file": "orders-1-A",
+      "arm": "A",
+      "pass": true,
+      "actual": [
+        {
+          "status": "paid",
+          "placedAt": "2026-03-01"
+        },
+        {
+          "status": "paid",
+          "placedAt": "2026-03-03"
+        }
+      ]
+    },
+    {
+      "file": "orders-1-B",
+      "arm": "B",
+      "pass": true,
+      "actual": [
+        {
+          "status": "paid",
+          "placedAt": "2026-03-01"
+        },
+        {
+          "status": "paid",
+          "placedAt": "2026-03-03"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "A passed 3/3",
+    "B passed 3/3"
+  ]
+}

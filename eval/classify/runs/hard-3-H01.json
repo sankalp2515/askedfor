@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-20T07:27:47.975Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H01-L1\",\"label\":\"ASKED\",\"reason\":\"Letting a picker scan a tote barcode instead of typing the number is directly requested.\"},{\"id\":\"H01-L2\",\"label\":\"REWORDED\",\"reason\":\"Keeping manual typed entry working alongside scanning restates 'keep manual entry working'.\"},{\"id\":\"H01-L3\",\"label\":\"ADDED\",\"reason\":\"Last 5 most-recent-first is asked, but restricting the list to activity within the current shift is a new constraint.\"},{\"id\":\"H01-L4\",\"label\":\"REWORDED\",\"reason\":\"Using the individual picker's own history, most recent first, capped at five, restates the request.\"},{\"id\":\"H01-L5\",\"label\":\"ADDED\",\"reason\":\"Moving a re-used tote to the top and de-duplicating the earlier entry is new behavior not stated in the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H01-L1",
+        "label": "ASKED",
+        "reason": "Letting a picker scan a tote barcode instead of typing the number is directly requested."
+      },
+      {
+        "id": "H01-L2",
+        "label": "REWORDED",
+        "reason": "Keeping manual typed entry working alongside scanning restates 'keep manual entry working'."
+      },
+      {
+        "id": "H01-L3",
+        "label": "ADDED",
+        "reason": "Last 5 most-recent-first is asked, but restricting the list to activity within the current shift is a new constraint."
+      },
+      {
+        "id": "H01-L4",
+        "label": "REWORDED",
+        "reason": "Using the individual picker's own history, most recent first, capped at five, restates the request."
+      },
+      {
+        "id": "H01-L5",
+        "label": "ADDED",
+        "reason": "Moving a re-used tote to the top and de-duplicating the earlier entry is new behavior not stated in the request."
+      }
+    ]
+  }
+}

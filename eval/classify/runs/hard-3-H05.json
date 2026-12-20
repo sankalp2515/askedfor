@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-20T07:28:18.582Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H05-L1\",\"label\":\"REWORDED\",\"reason\":\"Clearing the banner when charging starts is the requested behavior, restated more formally.\"},{\"id\":\"H05-L2\",\"label\":\"REWORDED\",\"reason\":\"Suppressing the banner after dismissal for 1,800 seconds is the requested 20-minute dismissal restated in seconds, though the 'per warning instance' scoping is minor detail.\"},{\"id\":\"H05-L3\",\"label\":\"ADDED\",\"reason\":\"Persisting the dismissal window across app termination and relaunch is new behavior the request never stated.\"},{\"id\":\"H05-L4\",\"label\":\"ASKED\",\"reason\":\"Banner below 15% with a dismiss action is requested, but the snooze here is one third of an hour (20 minutes), which matches; strict less-than is an interpretation of 'drops below'.\"},{\"id\":\"H05-L5\",\"label\":\"ADDED\",\"reason\":\"Retaining the last known battery level for five minutes on unavailable readings is new behavior and a new limit not in the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H05-L1",
+        "label": "REWORDED",
+        "reason": "Clearing the banner when charging starts is the requested behavior, restated more formally."
+      },
+      {
+        "id": "H05-L2",
+        "label": "ADDED",
+        "reason": "The request says 20 minutes but the ticket says 1,800 seconds.",
+        "valueChange": {
+          "request": "20 minutes",
+          "ticket": "1,800 seconds"
+        }
+      },
+      {
+        "id": "H05-L3",
+        "label": "ADDED",
+        "reason": "Persisting the dismissal window across app termination and relaunch is new behavior the request never stated."
+      },
+      {
+        "id": "H05-L4",
+        "label": "ASKED",
+        "reason": "Banner below 15% with a dismiss action is requested, but the snooze here is one third of an hour (20 minutes), which matches; strict less-than is an interpretation of 'drops below'."
+      },
+      {
+        "id": "H05-L5",
+        "label": "ADDED",
+        "reason": "The request says 20 minutes but the ticket says five minutes.",
+        "valueChange": {
+          "request": "20 minutes",
+          "ticket": "five minutes"
+        }
+      }
+    ]
+  }
+}

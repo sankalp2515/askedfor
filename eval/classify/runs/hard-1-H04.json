@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T07:26:29.372Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H04-L1\",\"label\":\"ADDED\",\"reason\":\"Copying questions and answer choices was asked, but explicitly keeping attempt history on the original is an added statement of behavior beyond 'leave out student attempts'.\"},{\"id\":\"H04-L2\",\"label\":\"ADDED\",\"reason\":\"The request duplicates into the same course, but this adds a destination course selector listing all courses the instructor can edit.\"},{\"id\":\"H04-L3\",\"label\":\"REWORDED\",\"reason\":\"Creating a separate unpublished draft quiz in the source course restates the requested same-course draft duplicate.\"},{\"id\":\"H04-L4\",\"label\":\"ADDED\",\"reason\":\"Title collision handling with numeric suffixes like (2) is new behavior not mentioned in the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H04-L1",
+        "label": "ADDED",
+        "reason": "Copying questions and answer choices was asked, but explicitly keeping attempt history on the original is an added statement of behavior beyond 'leave out student attempts'."
+      },
+      {
+        "id": "H04-L2",
+        "label": "ADDED",
+        "reason": "The request duplicates into the same course, but this adds a destination course selector listing all courses the instructor can edit."
+      },
+      {
+        "id": "H04-L3",
+        "label": "REWORDED",
+        "reason": "Creating a separate unpublished draft quiz in the source course restates the requested same-course draft duplicate."
+      },
+      {
+        "id": "H04-L4",
+        "label": "ADDED",
+        "reason": "Title collision handling with numeric suffixes like (2) is new behavior not mentioned in the request."
+      }
+    ]
+  }
+}

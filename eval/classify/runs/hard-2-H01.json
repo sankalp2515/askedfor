@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-20T07:27:01.245Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H01-L1\",\"label\":\"REWORDED\",\"reason\":\"Wiring scanner input into tote assignment so the picker populates the tote ID without typing restates the scan-instead-of-typing request.\"},{\"id\":\"H01-L2\",\"label\":\"REWORDED\",\"reason\":\"Keeping keyboard entry alongside barcode capture restates 'keep manual entry working'.\"},{\"id\":\"H01-L3\",\"label\":\"ADDED\",\"reason\":\"Adds a restriction to activity within the current shift, which was not requested (the five most recent, most recent first part is asked for).\"},{\"id\":\"H01-L4\",\"label\":\"REWORDED\",\"reason\":\"Using the individual picker's history, most recent first, capped at five entries restates the last-5-totes-most-recent-first request.\"},{\"id\":\"H01-L5\",\"label\":\"ADDED\",\"reason\":\"Specifies de-duplication behavior, moving a re-used tote to the top and merging earlier occurrences, which was not stated in the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H01-L1",
+        "label": "REWORDED",
+        "reason": "Wiring scanner input into tote assignment so the picker populates the tote ID without typing restates the scan-instead-of-typing request."
+      },
+      {
+        "id": "H01-L2",
+        "label": "REWORDED",
+        "reason": "Keeping keyboard entry alongside barcode capture restates 'keep manual entry working'."
+      },
+      {
+        "id": "H01-L3",
+        "label": "ADDED",
+        "reason": "Adds a restriction to activity within the current shift, which was not requested (the five most recent, most recent first part is asked for)."
+      },
+      {
+        "id": "H01-L4",
+        "label": "REWORDED",
+        "reason": "Using the individual picker's history, most recent first, capped at five entries restates the last-5-totes-most-recent-first request."
+      },
+      {
+        "id": "H01-L5",
+        "label": "ADDED",
+        "reason": "Specifies de-duplication behavior, moving a re-used tote to the top and merging earlier occurrences, which was not stated in the request."
+      }
+    ]
+  }
+}

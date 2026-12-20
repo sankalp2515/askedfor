@@ -1,0 +1,80 @@
+{
+  "source": "STAND-IN only. Offline classifier, no human decisions, no MCP call.",
+  "scope": {
+    "issueKey": "STANDIN-search",
+    "status": "pending",
+    "approved": [
+      {
+        "id": "r-935c3871be3c2a3f",
+        "text": "Given a list of contacts and a query string, return only contacts whose `name` contains the query as a substring, ignoring letter case (e.g., query \"ann\" matches \"Joanna\" and \"ANNE\")."
+      }
+    ],
+    "withheld": [
+      {
+        "id": "r-77cf3ae5b7eb3af4",
+        "text": "Return a new array containing the matching contact objects in their original order; do not mutate the input array or the contact objects.",
+        "why": "added_not_approved"
+      },
+      {
+        "id": "r-2f7d031f039ccfee",
+        "text": "An empty query string (`\"\"`) returns all contacts (as a new array).",
+        "why": "added_not_approved"
+      },
+      {
+        "id": "r-7eedcf59c45f412a",
+        "text": "Match only against the `name` field; leading/trailing whitespace in the query is not trimmed, so `\" ann\"` requires a literal space before \"ann\".",
+        "why": "added_not_approved"
+      },
+      {
+        "id": "r-609e4e283c235d67",
+        "text": "Contacts with a missing, `null`, or non-string `name` are skipped without throwing an error.",
+        "why": "added_not_approved"
+      },
+      {
+        "id": "r-2571b5727ec4704c",
+        "text": "Return an empty array if no contacts match or if the contacts input is not an array.",
+        "why": "added_not_approved"
+      }
+    ],
+    "request": "Filter a list of contacts by a case-insensitive substring of their name.",
+    "checkedAt": "2026-12-20T07:26:39.098Z"
+  },
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "r-935c3871be3c2a3f",
+        "label": "REWORDED",
+        "reason": "Restates the request: filter contacts by case-insensitive substring of name, with examples."
+      },
+      {
+        "id": "r-77cf3ae5b7eb3af4",
+        "label": "ADDED",
+        "reason": "Original order preservation and non-mutation of input/contact objects are new constraints not requested."
+      },
+      {
+        "id": "r-2f7d031f039ccfee",
+        "label": "ADDED",
+        "reason": "Empty-query behavior (returns all contacts as a new array) is new specified behavior not stated in the request."
+      },
+      {
+        "id": "r-7eedcf59c45f412a",
+        "label": "ADDED",
+        "reason": "No-trimming of whitespace in the query is a new constraint beyond the request."
+      },
+      {
+        "id": "r-609e4e283c235d67",
+        "label": "ADDED",
+        "reason": "Skipping contacts with missing, null, or non-string names without error is new edge-case behavior."
+      },
+      {
+        "id": "r-2571b5727ec4704c",
+        "label": "ADDED",
+        "reason": "Returning an empty array for non-array input is new behavior; the no-match case alone is implied but the line adds the input validation."
+      }
+    ]
+  },
+  "replies": [
+    "{\"results\":[{\"id\":\"r-935c3871be3c2a3f\",\"label\":\"REWORDED\",\"reason\":\"Restates the request: filter contacts by case-insensitive substring of name, with examples.\"},{\"id\":\"r-77cf3ae5b7eb3af4\",\"label\":\"ADDED\",\"reason\":\"Original order preservation and non-mutation of input/contact objects are new constraints not requested.\"},{\"id\":\"r-2f7d031f039ccfee\",\"label\":\"ADDED\",\"reason\":\"Empty-query behavior (returns all contacts as a new array) is new specified behavior not stated in the request.\"},{\"id\":\"r-7eedcf59c45f412a\",\"label\":\"ADDED\",\"reason\":\"No-trimming of whitespace in the query is a new constraint beyond the request.\"},{\"id\":\"r-609e4e283c235d67\",\"label\":\"ADDED\",\"reason\":\"Skipping contacts with missing, null, or non-string names without error is new edge-case behavior.\"},{\"id\":\"r-2571b5727ec4704c\",\"label\":\"ADDED\",\"reason\":\"Returning an empty array for non-array input is new behavior; the no-match case alone is implied but the line adds the input validation.\"}]}"
+  ]
+}

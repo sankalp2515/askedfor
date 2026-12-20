@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-20T07:26:13.859Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"P10-L1\",\"label\":\"ADDED\",\"reason\":\"Compressing logs after seven days is new behavior not mentioned in the request, which only asked for longer retention.\"},{\"id\":\"P10-L2\",\"label\":\"REWORDED\",\"reason\":\"Extending retention from 14 to 42 days directly matches 'six weeks' instead of 'two weeks'.\"},{\"id\":\"P10-L3\",\"label\":\"ADDED\",\"reason\":\"A bulk download option by release tag is a new feature that the request never mentioned.\"},{\"id\":\"P10-L4\",\"label\":\"ADDED\",\"reason\":\"Alerting the platform team at 80% storage capacity is a new feature and threshold not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "P10-L1",
+        "label": "ADDED",
+        "reason": "The request says six weeks or two weeks but the ticket says seven days.",
+        "valueChange": {
+          "request": "six weeks or two weeks",
+          "ticket": "seven days"
+        }
+      },
+      {
+        "id": "P10-L2",
+        "label": "REWORDED",
+        "reason": "Extending retention from 14 to 42 days directly matches 'six weeks' instead of 'two weeks'."
+      },
+      {
+        "id": "P10-L3",
+        "label": "ADDED",
+        "reason": "A bulk download option by release tag is a new feature that the request never mentioned."
+      },
+      {
+        "id": "P10-L4",
+        "label": "ADDED",
+        "reason": "Alerting the platform team at 80% storage capacity is a new feature and threshold not requested."
+      }
+    ]
+  }
+}

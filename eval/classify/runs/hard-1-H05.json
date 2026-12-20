@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-20T07:26:34.214Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H05-L1\",\"label\":\"REWORDED\",\"reason\":\"Clearing the banner when charging starts is the requested behavior, including when the percentage is still below 15%.\"},{\"id\":\"H05-L2\",\"label\":\"REWORDED\",\"reason\":\"Suppressing the banner after dismissal for 1,800 seconds is the requested 20 minutes? No: 1,800 seconds is 30 minutes, so this changes the requested duration.\"},{\"id\":\"H05-L3\",\"label\":\"ADDED\",\"reason\":\"Persisting the dismissal window across app termination and relaunch is new behavior the request did not mention.\"},{\"id\":\"H05-L4\",\"label\":\"ADDED\",\"reason\":\"The strictly-less-than 0.15 threshold matches 'below 15%', but snoozing for one third of an hour (20 minutes) matches; the added element is the explicit dismiss action wording only, so this is a faithful restatement.\"},{\"id\":\"H05-L5\",\"label\":\"ADDED\",\"reason\":\"Retaining the last known battery level for five minutes on unavailable readings is new behavior the request never asked for.\"}]}\n\nCorrection to my own output: I wrote reasoning inside the reason strings for L2 and L4, and the labels there don't match. Corrected final JSON:\n\n{\"results\":[{\"id\":\"H05-L1\",\"label\":\"REWORDED\",\"reason\":\"Clearing the banner once charging starts is the requested behavior, including when the percentage is still below 15%.\"},{\"id\":\"H05-L2\",\"label\":\"ADDED\",\"reason\":\"1,800 seconds is 30 minutes, not the requested 20-minute dismissal.\"},{\"id\":\"H05-L3\",\"label\":\"ADDED\",\"reason\":\"Persisting the dismissal window across app relaunch is new behavior the request did not mention.\"},{\"id\":\"H05-L4\",\"label\":\"REWORDED\",\"reason\":\"Strictly below 0.15 means below 15%, and one third of an hour equals the requested 20-minute dismissal.\"},{\"id\":\"H05-L5\",\"label\":\"ADDED\",\"reason\":\"Retaining the last known battery level for five minutes on unavailable readings is new behavior not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H05-L1",
+        "label": "REWORDED",
+        "reason": "Clearing the banner once charging starts is the requested behavior, including when the percentage is still below 15%."
+      },
+      {
+        "id": "H05-L2",
+        "label": "ADDED",
+        "reason": "The request says 20 minutes but the ticket says 1,800 seconds.",
+        "valueChange": {
+          "request": "20 minutes",
+          "ticket": "1,800 seconds"
+        }
+      },
+      {
+        "id": "H05-L3",
+        "label": "ADDED",
+        "reason": "Persisting the dismissal window across app relaunch is new behavior the request did not mention."
+      },
+      {
+        "id": "H05-L4",
+        "label": "REWORDED",
+        "reason": "Strictly below 0.15 means below 15%, and one third of an hour equals the requested 20-minute dismissal."
+      },
+      {
+        "id": "H05-L5",
+        "label": "ADDED",
+        "reason": "The request says 20 minutes but the ticket says five minutes.",
+        "valueChange": {
+          "request": "20 minutes",
+          "ticket": "five minutes"
+        }
+      }
+    ]
+  }
+}

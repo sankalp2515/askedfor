@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-20T07:27:35.499Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H10-L1\",\"label\":\"ADDED\",\"reason\":\"The request mentions open tickets only, but this line adds Pending Customer status as an in-scope source status.\"},{\"id\":\"H10-L2\",\"label\":\"REWORDED\",\"reason\":\"This restates the requested confirmation before resolving selected open tickets, with unchanged records if the agent declines.\"},{\"id\":\"H10-L3\",\"label\":\"ADDED\",\"reason\":\"The request asks for confirmation but never says the confirmation prompt must show the number of selected tickets.\"},{\"id\":\"H10-L4\",\"label\":\"ADDED\",\"reason\":\"Retaining failed rows in the selection and offering a retry action is new behavior that was not requested.\"},{\"id\":\"H10-L5\",\"label\":\"REWORDED\",\"reason\":\"This is a faithful version of showing how many were resolved afterwards, counting only tickets actually resolved.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H10-L1",
+        "label": "ADDED",
+        "reason": "The request mentions open tickets only, but this line adds Pending Customer status as an in-scope source status."
+      },
+      {
+        "id": "H10-L2",
+        "label": "REWORDED",
+        "reason": "This restates the requested confirmation before resolving selected open tickets, with unchanged records if the agent declines."
+      },
+      {
+        "id": "H10-L3",
+        "label": "ADDED",
+        "reason": "The request asks for confirmation but never says the confirmation prompt must show the number of selected tickets."
+      },
+      {
+        "id": "H10-L4",
+        "label": "ADDED",
+        "reason": "Retaining failed rows in the selection and offering a retry action is new behavior that was not requested."
+      },
+      {
+        "id": "H10-L5",
+        "label": "REWORDED",
+        "reason": "This is a faithful version of showing how many were resolved afterwards, counting only tickets actually resolved."
+      }
+    ]
+  }
+}

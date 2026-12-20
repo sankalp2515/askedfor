@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-20T07:28:39.129Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H10-L1\",\"label\":\"ADDED\",\"reason\":\"Request says 'selected open tickets'; restricting to Open or Pending Customer statuses adds a new condition/scope (Pending Customer) not stated.\"},{\"id\":\"H10-L2\",\"label\":\"REWORDED\",\"reason\":\"Confirmation before marking selected open tickets resolved is requested; leaving records unchanged on decline is the inherent meaning of confirming.\"},{\"id\":\"H10-L3\",\"label\":\"ADDED\",\"reason\":\"Request asks for confirmation but does not specify that the prompt includes the count of selected tickets.\"},{\"id\":\"H10-L4\",\"label\":\"ADDED\",\"reason\":\"Retaining failed rows in the selection and providing a retry action is new behavior not requested.\"},{\"id\":\"H10-L5\",\"label\":\"REWORDED\",\"reason\":\"Showing how many were resolved afterwards is requested; counting only those actually transitioned is a faithful interpretation of 'resolved'.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H10-L1",
+        "label": "ADDED",
+        "reason": "Request says 'selected open tickets'; restricting to Open or Pending Customer statuses adds a new condition/scope (Pending Customer) not stated."
+      },
+      {
+        "id": "H10-L2",
+        "label": "REWORDED",
+        "reason": "Confirmation before marking selected open tickets resolved is requested; leaving records unchanged on decline is the inherent meaning of confirming."
+      },
+      {
+        "id": "H10-L3",
+        "label": "ADDED",
+        "reason": "Request asks for confirmation but does not specify that the prompt includes the count of selected tickets."
+      },
+      {
+        "id": "H10-L4",
+        "label": "ADDED",
+        "reason": "Retaining failed rows in the selection and providing a retry action is new behavior not requested."
+      },
+      {
+        "id": "H10-L5",
+        "label": "REWORDED",
+        "reason": "Showing how many were resolved afterwards is requested; counting only those actually transitioned is a faithful interpretation of 'resolved'."
+      }
+    ]
+  }
+}

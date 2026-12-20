@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T07:26:34.088Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H06-L1\",\"label\":\"ADDED\",\"reason\":\"Adds channel moderators as eligible pinners, whereas the request only allowed channel owners.\"},{\"id\":\"H06-L2\",\"label\":\"REWORDED\",\"reason\":\"Pins shown above the conversation to all channel members, newest pin first, faithfully restates the request.\"},{\"id\":\"H06-L3\",\"label\":\"ADDED\",\"reason\":\"The three-pin limit was requested, but the seven-day message age eligibility restriction is a new constraint.\"},{\"id\":\"H06-L4\",\"label\":\"ADDED\",\"reason\":\"Treating the allocation as exhausted at four pinned messages contradicts and changes the requested limit of three.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H06-L1",
+        "label": "ADDED",
+        "reason": "Adds channel moderators as eligible pinners, whereas the request only allowed channel owners."
+      },
+      {
+        "id": "H06-L2",
+        "label": "REWORDED",
+        "reason": "Pins shown above the conversation to all channel members, newest pin first, faithfully restates the request."
+      },
+      {
+        "id": "H06-L3",
+        "label": "ADDED",
+        "reason": "The three-pin limit was requested, but the seven-day message age eligibility restriction is a new constraint."
+      },
+      {
+        "id": "H06-L4",
+        "label": "ADDED",
+        "reason": "Treating the allocation as exhausted at four pinned messages contradicts and changes the requested limit of three."
+      }
+    ]
+  }
+}

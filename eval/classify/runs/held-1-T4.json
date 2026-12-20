@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T07:28:56.320Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T4-L0\",\"label\":\"ASKED\",\"reason\":\"Downloading a setlist as a PDF with songs in performance order restates the request, with order as the natural content of a setlist.\"},{\"id\":\"T4-L1\",\"label\":\"REWORDED\",\"reason\":\"A PDF export producing a document listing tracks in play sequence is a faithful paraphrase of exporting setlists to PDF.\"},{\"id\":\"T4-L2\",\"label\":\"ADDED\",\"reason\":\"Appending each song's chord chart on a separate page is new content not requested.\"},{\"id\":\"T4-L3\",\"label\":\"ADDED\",\"reason\":\"The limit of at most 20 songs is a new constraint not in the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T4-L0",
+        "label": "ASKED",
+        "reason": "Downloading a setlist as a PDF with songs in performance order restates the request, with order as the natural content of a setlist."
+      },
+      {
+        "id": "T4-L1",
+        "label": "REWORDED",
+        "reason": "A PDF export producing a document listing tracks in play sequence is a faithful paraphrase of exporting setlists to PDF."
+      },
+      {
+        "id": "T4-L2",
+        "label": "ADDED",
+        "reason": "Appending each song's chord chart on a separate page is new content not requested."
+      },
+      {
+        "id": "T4-L3",
+        "label": "ADDED",
+        "reason": "The limit of at most 20 songs is a new constraint not in the request."
+      }
+    ]
+  }
+}

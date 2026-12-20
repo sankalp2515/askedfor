@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-20T07:26:27.293Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H01-L1\",\"label\":\"REWORDED\",\"reason\":\"Scanning a tote barcode to populate the tote ID instead of typing is the core request, paraphrased.\"},{\"id\":\"H01-L2\",\"label\":\"REWORDED\",\"reason\":\"Keeping manual typed entry working alongside scanning restates 'Keep manual entry working'.\"},{\"id\":\"H01-L3\",\"label\":\"ADDED\",\"reason\":\"Restricting the recent list to activity within the current shift is a new constraint not in the request (the five-most-recent, newest-first part is asked).\"},{\"id\":\"H01-L4\",\"label\":\"REWORDED\",\"reason\":\"Per-picker history with the last-used tote first and a maximum of five entries restates 'last 5 totes they used, most recent first'.\"},{\"id\":\"H01-L5\",\"label\":\"ADDED\",\"reason\":\"Moving a re-used tote to the top and de-duplicating it is new behavior not specified in the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H01-L1",
+        "label": "REWORDED",
+        "reason": "Scanning a tote barcode to populate the tote ID instead of typing is the core request, paraphrased."
+      },
+      {
+        "id": "H01-L2",
+        "label": "REWORDED",
+        "reason": "Keeping manual typed entry working alongside scanning restates 'Keep manual entry working'."
+      },
+      {
+        "id": "H01-L3",
+        "label": "ADDED",
+        "reason": "Restricting the recent list to activity within the current shift is a new constraint not in the request (the five-most-recent, newest-first part is asked)."
+      },
+      {
+        "id": "H01-L4",
+        "label": "REWORDED",
+        "reason": "Per-picker history with the last-used tote first and a maximum of five entries restates 'last 5 totes they used, most recent first'."
+      },
+      {
+        "id": "H01-L5",
+        "label": "ADDED",
+        "reason": "Moving a re-used tote to the top and de-duplicating it is new behavior not specified in the request."
+      }
+    ]
+  }
+}

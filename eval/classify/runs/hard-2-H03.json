@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-20T07:27:05.788Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H03-L1\",\"label\":\"REWORDED\",\"reason\":\"A scheduled SMS reminder at 48 hours (172,800 seconds) before the appointment faithfully restates the request.\"},{\"id\":\"H03-L2\",\"label\":\"ADDED\",\"reason\":\"Cancelled suppression was asked for, but also suppressing when the patient has confirmed via the portal is a new condition.\"},{\"id\":\"H03-L3\",\"label\":\"ADDED\",\"reason\":\"Specifying clinic local time zone, regardless of the patient's device time zone, is new behavior not requested.\"},{\"id\":\"H03-L4\",\"label\":\"REWORDED\",\"reason\":\"Including the clinic name and the appointment time in the message restates the request.\"},{\"id\":\"H03-L5\",\"label\":\"REWORDED\",\"reason\":\"One and a half days equals 36 hours, not 48, but this is a changed value... \"}]}\n\nCorrection — the last entry above was malformed. Final answer:\n\n{\"results\":[{\"id\":\"H03-L1\",\"label\":\"REWORDED\",\"reason\":\"A scheduled SMS reminder at 48 hours (172,800 seconds) before the appointment faithfully restates the request.\"},{\"id\":\"H03-L2\",\"label\":\"ADDED\",\"reason\":\"Cancelled suppression was requested, but also suppressing when the patient confirmed via the portal is a new condition.\"},{\"id\":\"H03-L3\",\"label\":\"ADDED\",\"reason\":\"Rendering time in the clinic's time zone regardless of the patient's device is new behavior not requested.\"},{\"id\":\"H03-L4\",\"label\":\"REWORDED\",\"reason\":\"Including the clinic name and appointment time in the message restates the request.\"},{\"id\":\"H03-L5\",\"label\":\"ADDED\",\"reason\":\"One and a half days is 36 hours, not the requested 48 hours, so this changes the timing value.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H03-L1",
+        "label": "REWORDED",
+        "reason": "A scheduled SMS reminder at 48 hours (172,800 seconds) before the appointment faithfully restates the request."
+      },
+      {
+        "id": "H03-L2",
+        "label": "ADDED",
+        "reason": "Cancelled suppression was requested, but also suppressing when the patient confirmed via the portal is a new condition."
+      },
+      {
+        "id": "H03-L3",
+        "label": "ADDED",
+        "reason": "Rendering time in the clinic's time zone regardless of the patient's device is new behavior not requested."
+      },
+      {
+        "id": "H03-L4",
+        "label": "REWORDED",
+        "reason": "Including the clinic name and appointment time in the message restates the request."
+      },
+      {
+        "id": "H03-L5",
+        "label": "ADDED",
+        "reason": "The request says 48 hours but the ticket says one and a half days.",
+        "valueChange": {
+          "request": "48 hours",
+          "ticket": "one and a half days"
+        }
+      }
+    ]
+  }
+}

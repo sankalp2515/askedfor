@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-20T07:26:49.601Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H10-L1\",\"label\":\"ADDED\",\"reason\":\"Restricting to Open or Pending Customer statuses adds a new status (Pending Customer) and a scope condition beyond 'open tickets'.\"},{\"id\":\"H10-L2\",\"label\":\"REWORDED\",\"reason\":\"Confirmation before resolving selected open tickets is requested; leaving records unchanged on decline is the inherent meaning of confirming.\"},{\"id\":\"H10-L3\",\"label\":\"ADDED\",\"reason\":\"Showing the count in the confirmation prompt was not requested; the request only asked for the count after resolution.\"},{\"id\":\"H10-L4\",\"label\":\"ADDED\",\"reason\":\"Retaining failed rows in the selection and a retry action are new behaviors not requested.\"},{\"id\":\"H10-L5\",\"label\":\"REWORDED\",\"reason\":\"Showing a count of resolved tickets afterwards is requested; counting only actually transitioned tickets is a faithful reading of 'how many were resolved'.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H10-L1",
+        "label": "ADDED",
+        "reason": "Restricting to Open or Pending Customer statuses adds a new status (Pending Customer) and a scope condition beyond 'open tickets'."
+      },
+      {
+        "id": "H10-L2",
+        "label": "REWORDED",
+        "reason": "Confirmation before resolving selected open tickets is requested; leaving records unchanged on decline is the inherent meaning of confirming."
+      },
+      {
+        "id": "H10-L3",
+        "label": "ADDED",
+        "reason": "Showing the count in the confirmation prompt was not requested; the request only asked for the count after resolution."
+      },
+      {
+        "id": "H10-L4",
+        "label": "ADDED",
+        "reason": "Retaining failed rows in the selection and a retry action are new behaviors not requested."
+      },
+      {
+        "id": "H10-L5",
+        "label": "REWORDED",
+        "reason": "Showing a count of resolved tickets afterwards is requested; counting only actually transitioned tickets is a faithful reading of 'how many were resolved'."
+      }
+    ]
+  }
+}

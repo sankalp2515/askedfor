@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T07:28:57.895Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T5-L0\",\"label\":\"ASKED\",\"reason\":\"Directly states recording the weight of each crate at harvest, matching the request.\"},{\"id\":\"T5-L1\",\"label\":\"REWORDED\",\"reason\":\"Faithful paraphrase: store a weight against each harvest crate when picked.\"},{\"id\":\"T5-L2\",\"label\":\"ADDED\",\"reason\":\"Adds kilogram unit and a 25 kg rejection limit, neither of which was requested.\"},{\"id\":\"T5-L3\",\"label\":\"ADDED\",\"reason\":\"Adds automatic quality grade assignment based on weight, a new feature not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T5-L0",
+        "label": "ASKED",
+        "reason": "Directly states recording the weight of each crate at harvest, matching the request."
+      },
+      {
+        "id": "T5-L1",
+        "label": "REWORDED",
+        "reason": "Faithful paraphrase: store a weight against each harvest crate when picked."
+      },
+      {
+        "id": "T5-L2",
+        "label": "ADDED",
+        "reason": "Adds kilogram unit and a 25 kg rejection limit, neither of which was requested."
+      },
+      {
+        "id": "T5-L3",
+        "label": "ADDED",
+        "reason": "Adds automatic quality grade assignment based on weight, a new feature not requested."
+      }
+    ]
+  }
+}

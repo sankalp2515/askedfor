@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-20T07:27:26.506Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H08-L1\",\"label\":\"ADDED\",\"reason\":\"Cross-device restoration tied to the account goes beyond 'remember their choices when they come back', which doesn't specify account-level persistence across devices.\"},{\"id\":\"H08-L2\",\"label\":\"REWORDED\",\"reason\":\"Applying severity and owning-service criteria together in one result set restates the requirement that both filters be usable together.\"},{\"id\":\"H08-L3\",\"label\":\"ADDED\",\"reason\":\"Clearing an unresolvable saved service and showing a toast is new error-handling behavior that was not requested.\"},{\"id\":\"H08-L4\",\"label\":\"ADDED\",\"reason\":\"Extends the controls to the incident communications team, an audience beyond the requested on-call engineers.\"},{\"id\":\"H08-L5\",\"label\":\"REWORDED\",\"reason\":\"Independent severity and owning-service filters for on-call engineers with previous values restored on return paraphrases the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H08-L1",
+        "label": "ADDED",
+        "reason": "Cross-device restoration tied to the account goes beyond 'remember their choices when they come back', which doesn't specify account-level persistence across devices."
+      },
+      {
+        "id": "H08-L2",
+        "label": "REWORDED",
+        "reason": "Applying severity and owning-service criteria together in one result set restates the requirement that both filters be usable together."
+      },
+      {
+        "id": "H08-L3",
+        "label": "ADDED",
+        "reason": "Clearing an unresolvable saved service and showing a toast is new error-handling behavior that was not requested."
+      },
+      {
+        "id": "H08-L4",
+        "label": "ADDED",
+        "reason": "Extends the controls to the incident communications team, an audience beyond the requested on-call engineers."
+      },
+      {
+        "id": "H08-L5",
+        "label": "REWORDED",
+        "reason": "Independent severity and owning-service filters for on-call engineers with previous values restored on return paraphrases the request."
+      }
+    ]
+  }
+}

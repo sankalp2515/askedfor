@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T07:26:46.935Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H07-L1\",\"label\":\"REWORDED\",\"reason\":\"A recipient email input for the associate to capture the customer-given address is a faithful restatement of the request.\"},{\"id\":\"H07-L2\",\"label\":\"REWORDED\",\"reason\":\"Refund total and last four digits of the original card on the receipt restate the requested receipt content.\"},{\"id\":\"H07-L3\",\"label\":\"ADDED\",\"reason\":\"Restricting sending to cases where the refund has already been issued to the original payment instrument is a new condition not requested.\"},{\"id\":\"H07-L4\",\"label\":\"REWORDED\",\"reason\":\"Sending the return receipt email to the entered address on the associate's send action restates the requested emailing.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H07-L1",
+        "label": "REWORDED",
+        "reason": "A recipient email input for the associate to capture the customer-given address is a faithful restatement of the request."
+      },
+      {
+        "id": "H07-L2",
+        "label": "REWORDED",
+        "reason": "Refund total and last four digits of the original card on the receipt restate the requested receipt content."
+      },
+      {
+        "id": "H07-L3",
+        "label": "ADDED",
+        "reason": "Restricting sending to cases where the refund has already been issued to the original payment instrument is a new condition not requested."
+      },
+      {
+        "id": "H07-L4",
+        "label": "REWORDED",
+        "reason": "Sending the return receipt email to the entered address on the associate's send action restates the requested emailing."
+      }
+    ]
+  }
+}

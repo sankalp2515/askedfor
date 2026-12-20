@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T07:28:57.833Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T3-L0\",\"label\":\"REWORDED\",\"reason\":\"Showing the expected delivery window on the tracking page is a faithful restatement of showing estimated delivery time.\"},{\"id\":\"T3-L1\",\"label\":\"REWORDED\",\"reason\":\"Customers seeing when the package is projected to arrive on the tracking page paraphrases showing estimated delivery time.\"},{\"id\":\"T3-L2\",\"label\":\"ADDED\",\"reason\":\"Displaying the estimate is requested, but letting customers reschedule delivery is a new feature not asked for.\"},{\"id\":\"T3-L3\",\"label\":\"ADDED\",\"reason\":\"Rounding the estimate to the nearest full day rather than an hourly window is a new constraint not in the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T3-L0",
+        "label": "REWORDED",
+        "reason": "Showing the expected delivery window on the tracking page is a faithful restatement of showing estimated delivery time."
+      },
+      {
+        "id": "T3-L1",
+        "label": "REWORDED",
+        "reason": "Customers seeing when the package is projected to arrive on the tracking page paraphrases showing estimated delivery time."
+      },
+      {
+        "id": "T3-L2",
+        "label": "ADDED",
+        "reason": "Displaying the estimate is requested, but letting customers reschedule delivery is a new feature not asked for."
+      },
+      {
+        "id": "T3-L3",
+        "label": "ADDED",
+        "reason": "Rounding the estimate to the nearest full day rather than an hourly window is a new constraint not in the request."
+      }
+    ]
+  }
+}

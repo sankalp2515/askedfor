@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-20T07:27:17.408Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H05-L1\",\"label\":\"REWORDED\",\"reason\":\"Clearing the banner when charging starts restates 'go away once the phone is charging', including when the percentage is still under 15%.\"},{\"id\":\"H05-L2\",\"label\":\"REWORDED\",\"reason\":\"Suppressing the banner for 1,800 seconds (30 minutes) on dismissal paraphrases the dismiss behaviour, but 1,800 seconds is not the requested 20 minutes, so it changes the duration.\"},{\"id\":\"H05-L3\",\"label\":\"ADDED\",\"reason\":\"Persisting the dismissal window across app termination and relaunch is new behavior that was not requested.\"},{\"id\":\"H05-L4\",\"label\":\"ADDED\",\"reason\":\"The strictly-less-than 0.15 trigger and dismiss action are requested, but 'one third of an hour' is 20 minutes so it matches; the added strict comparison detail is acceptable, yet it also specifies a fraction-based reading, which is a technical rewording of the 15% threshold.\"},{\"id\":\"H05-L5\",\"label\":\"ADDED\",\"reason\":\"Retaining the last known battery level for up to five minutes when the OS reading is unavailable is new behavior that was not requested.\"}]}\n\nCorrection: H05-L2 should be ADDED because 1,800 seconds is 30 minutes, not the requested 20 minutes, which changes a value. H05-L4 should be REWORDED because a strict less-than on 0.15 is the 15% threshold and one third of an hour is 20 minutes.\n\nFinal answer:\n\n{\"results\":[{\"id\":\"H05-L1\",\"label\":\"REWORDED\",\"reason\":\"Clearing the banner when charging starts restates 'go away once the phone is charging', including when the percentage is still under 15%.\"},{\"id\":\"H05-L2\",\"label\":\"ADDED\",\"reason\":\"1,800 seconds is 30 minutes, which changes the requested 20-minute dismissal duration.\"},{\"id\":\"H05-L3\",\"label\":\"ADDED\",\"reason\":\"Persisting the dismissal window across app termination and relaunch is new behavior that was not requested.\"},{\"id\":\"H05-L4\",\"label\":\"REWORDED\",\"reason\":\"Banner below 0.15 (15%) with a dismiss that snoozes for one third of an hour (20 minutes) faithfully restates the request.\"},{\"id\":\"H05-L5\",\"label\":\"ADDED\",\"reason\":\"Retaining the last known battery level for up to five minutes when the OS reading is unavailable is new behavior that was not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H05-L1",
+        "label": "REWORDED",
+        "reason": "Clearing the banner when charging starts restates 'go away once the phone is charging', including when the percentage is still under 15%."
+      },
+      {
+        "id": "H05-L2",
+        "label": "ADDED",
+        "reason": "The request says 20 minutes but the ticket says 1,800 seconds.",
+        "valueChange": {
+          "request": "20 minutes",
+          "ticket": "1,800 seconds"
+        }
+      },
+      {
+        "id": "H05-L3",
+        "label": "ADDED",
+        "reason": "Persisting the dismissal window across app termination and relaunch is new behavior that was not requested."
+      },
+      {
+        "id": "H05-L4",
+        "label": "REWORDED",
+        "reason": "Banner below 0.15 (15%) with a dismiss that snoozes for one third of an hour (20 minutes) faithfully restates the request."
+      },
+      {
+        "id": "H05-L5",
+        "label": "ADDED",
+        "reason": "The request says 20 minutes but the ticket says five minutes.",
+        "valueChange": {
+          "request": "20 minutes",
+          "ticket": "five minutes"
+        }
+      }
+    ]
+  }
+}

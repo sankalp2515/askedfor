@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T07:26:12.700Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H02-L1\",\"label\":\"ADDED\",\"reason\":\"Request specified default of previous calendar month; a rolling 30-day lookback ending yesterday is a different default (though editable boundaries are a new detail too).\"},{\"id\":\"H02-L2\",\"label\":\"REWORDED\",\"reason\":\"Paid invoices in the period with invoice no, customer name, paid date and amount in cents as CSV restates the request.\"},{\"id\":\"H02-L3\",\"label\":\"ADDED\",\"reason\":\"A twelve-month maximum range with inline validation is a new constraint not in the request.\"},{\"id\":\"H02-L4\",\"label\":\"ADDED\",\"reason\":\"Restricting access to Finance Administrator or Accounts Receivable Specialist roles and placement in the billing workspace is new; request only mentioned finance admins as users.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H02-L1",
+        "label": "ADDED",
+        "reason": "Request specified default of previous calendar month; a rolling 30-day lookback ending yesterday is a different default (though editable boundaries are a new detail too)."
+      },
+      {
+        "id": "H02-L2",
+        "label": "REWORDED",
+        "reason": "Paid invoices in the period with invoice no, customer name, paid date and amount in cents as CSV restates the request."
+      },
+      {
+        "id": "H02-L3",
+        "label": "ADDED",
+        "reason": "A twelve-month maximum range with inline validation is a new constraint not in the request."
+      },
+      {
+        "id": "H02-L4",
+        "label": "ADDED",
+        "reason": "Restricting access to Finance Administrator or Accounts Receivable Specialist roles and placement in the billing workspace is new; request only mentioned finance admins as users."
+      }
+    ]
+  }
+}

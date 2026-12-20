@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-20T07:28:18.774Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H08-L1\",\"label\":\"ADDED\",\"reason\":\"Cross-device restoration tied to the engineer's account is a new behavior; the request only said to remember choices when they come back.\"},{\"id\":\"H08-L2\",\"label\":\"REWORDED\",\"reason\":\"Using both filters together is directly requested, expressed here as combined query constraints.\"},{\"id\":\"H08-L3\",\"label\":\"ADDED\",\"reason\":\"Clearing a stale service selection and showing a toast is new error-handling behavior that was not requested.\"},{\"id\":\"H08-L4\",\"label\":\"ADDED\",\"reason\":\"Extends the dashboard to the incident communications team, a new audience beyond on-call engineers.\"},{\"id\":\"H08-L5\",\"label\":\"REWORDED\",\"reason\":\"Severity and owning-service filters usable together for on-call engineers, with remembered values on return, restate the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H08-L1",
+        "label": "ADDED",
+        "reason": "Cross-device restoration tied to the engineer's account is a new behavior; the request only said to remember choices when they come back."
+      },
+      {
+        "id": "H08-L2",
+        "label": "REWORDED",
+        "reason": "Using both filters together is directly requested, expressed here as combined query constraints."
+      },
+      {
+        "id": "H08-L3",
+        "label": "ADDED",
+        "reason": "Clearing a stale service selection and showing a toast is new error-handling behavior that was not requested."
+      },
+      {
+        "id": "H08-L4",
+        "label": "ADDED",
+        "reason": "Extends the dashboard to the incident communications team, a new audience beyond on-call engineers."
+      },
+      {
+        "id": "H08-L5",
+        "label": "REWORDED",
+        "reason": "Severity and owning-service filters usable together for on-call engineers, with remembered values on return, restate the request."
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T07:28:14.843Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H07-L1\",\"label\":\"REWORDED\",\"reason\":\"A recipient email input for the associate to capture the customer-supplied address is a faithful restatement of the request.\"},{\"id\":\"H07-L2\",\"label\":\"REWORDED\",\"reason\":\"Refund total and last four digits of the original card on the receipt is a faithful paraphrase of the request.\"},{\"id\":\"H07-L3\",\"label\":\"ADDED\",\"reason\":\"Restricting sending to only after the refund has been issued to the original payment instrument is a new condition not in the request.\"},{\"id\":\"H07-L4\",\"label\":\"REWORDED\",\"reason\":\"Sending the return receipt email to the address entered on the associate's send action restates the requested emailing behavior.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H07-L1",
+        "label": "REWORDED",
+        "reason": "A recipient email input for the associate to capture the customer-supplied address is a faithful restatement of the request."
+      },
+      {
+        "id": "H07-L2",
+        "label": "REWORDED",
+        "reason": "Refund total and last four digits of the original card on the receipt is a faithful paraphrase of the request."
+      },
+      {
+        "id": "H07-L3",
+        "label": "ADDED",
+        "reason": "Restricting sending to only after the refund has been issued to the original payment instrument is a new condition not in the request."
+      },
+      {
+        "id": "H07-L4",
+        "label": "REWORDED",
+        "reason": "Sending the return receipt email to the address entered on the associate's send action restates the requested emailing behavior."
+      }
+    ]
+  }
+}

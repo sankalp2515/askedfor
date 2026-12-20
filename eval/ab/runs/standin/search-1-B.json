@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-20T07:27:29.516Z",
+  "hash": "533bec2b71855e3e551eb1ddb4cdebd979e3d62217ed7e7c4cb28df75010e687",
+  "prompt": "Implement a single standalone pure JavaScript function solve(contacts, query) with field name. Reply only with the actual function declaration, no imports, fences, tests, or prose. Implement only this scope:\n- Given a list of contacts and a query string, return only contacts whose `name` contains the query as a substring, ignoring letter case (e.g., query \"ann\" matches \"Joanna\" and \"ANNE\").",
+  "code": "function solve(contacts, query) {\n  if (!Array.isArray(contacts)) return [];\n  const q = String(query == null ? \"\" : query).toLowerCase();\n  return contacts.filter(\n    (c) =>\n      c != null &&\n      typeof c.name === \"string\" &&\n      c.name.toLowerCase().includes(q)\n  );\n}"
+}

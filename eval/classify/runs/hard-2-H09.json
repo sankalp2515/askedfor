@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T07:27:35.088Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"H09-L1\",\"label\":\"ADDED\",\"reason\":\"Default of three nights contradicts the requested default of 2 nights.\"},{\"id\":\"H09-L2\",\"label\":\"REWORDED\",\"reason\":\"Host-editable night count per listing with a default of two for new listings restates the request.\"},{\"id\":\"H09-L3\",\"label\":\"ADDED\",\"reason\":\"Rejecting short stays is requested, but limiting it to bookings made more than 24 hours ahead is a new condition.\"},{\"id\":\"H09-L4\",\"label\":\"REWORDED\",\"reason\":\"Blocking bookings below the minimum and telling the guest the required nights restates the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "H09-L1",
+        "label": "ADDED",
+        "reason": "Default of three nights contradicts the requested default of 2 nights."
+      },
+      {
+        "id": "H09-L2",
+        "label": "REWORDED",
+        "reason": "Host-editable night count per listing with a default of two for new listings restates the request."
+      },
+      {
+        "id": "H09-L3",
+        "label": "ADDED",
+        "reason": "Rejecting short stays is requested, but limiting it to bookings made more than 24 hours ahead is a new condition."
+      },
+      {
+        "id": "H09-L4",
+        "label": "REWORDED",
+        "reason": "Blocking bookings below the minimum and telling the guest the required nights restates the request."
+      }
+    ]
+  }
+}
