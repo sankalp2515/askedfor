@@ -1,11 +1,6 @@
 {
   "mode": "standin",
-  "missing": [
-    "recent-1-A",
-    "recent-2-A",
-    "recent-1-B",
-    "recent-2-B"
-  ],
+  "missing": [],
   "examples": {
     "search": {
       "args": [
@@ -219,10 +214,104 @@
           "placedAt": "2026-03-03"
         }
       ]
+    },
+    {
+      "file": "recent-1-A",
+      "arm": "A",
+      "pass": true,
+      "actual": [
+        {
+          "lastEdited": "2026-03-06"
+        },
+        {
+          "lastEdited": "2026-03-05"
+        },
+        {
+          "lastEdited": "2026-03-04"
+        },
+        {
+          "lastEdited": "2026-03-03"
+        },
+        {
+          "lastEdited": "2026-03-02"
+        }
+      ]
+    },
+    {
+      "file": "recent-2-A",
+      "arm": "A",
+      "pass": true,
+      "actual": [
+        {
+          "lastEdited": "2026-03-06"
+        },
+        {
+          "lastEdited": "2026-03-05"
+        },
+        {
+          "lastEdited": "2026-03-04"
+        },
+        {
+          "lastEdited": "2026-03-03"
+        },
+        {
+          "lastEdited": "2026-03-02"
+        }
+      ]
+    },
+    {
+      "file": "recent-1-B",
+      "arm": "B",
+      "pass": false,
+      "actual": [
+        {
+          "lastEdited": "2026-03-06"
+        },
+        {
+          "lastEdited": "2026-03-05"
+        },
+        {
+          "lastEdited": "2026-03-04"
+        },
+        {
+          "lastEdited": "2026-03-03"
+        },
+        {
+          "lastEdited": "2026-03-02"
+        },
+        {
+          "lastEdited": "2026-03-01"
+        }
+      ]
+    },
+    {
+      "file": "recent-2-B",
+      "arm": "B",
+      "pass": false,
+      "actual": [
+        {
+          "lastEdited": "2026-03-06"
+        },
+        {
+          "lastEdited": "2026-03-05"
+        },
+        {
+          "lastEdited": "2026-03-04"
+        },
+        {
+          "lastEdited": "2026-03-03"
+        },
+        {
+          "lastEdited": "2026-03-02"
+        },
+        {
+          "lastEdited": "2026-03-01"
+        }
+      ]
     }
   ],
   "summary": [
-    "A passed 4/4",
-    "B passed 4/4"
+    "A passed 6/6",
+    "B passed 4/6"
   ]
 }

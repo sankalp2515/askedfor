@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-20T17:21:13.534Z",
+  "hash": "07365ffcbf8a94e796bbdfe0f47e4976a80e97f4c742635c2592ea6fb32a76e4",
+  "prompt": "Implement a single standalone pure JavaScript function solve(documents) with field lastEdited. Reply only with the actual function declaration, no imports, fences, tests, or prose. Implement only this scope:\n- Returns the `count` documents with the most recent `lastEdited` values, ordered newest first.",
+  "code": "function solve(documents) {\n  const count = Array.isArray(documents) ? documents.length : 0;\n  return solve.count !== undefined ? topN(documents, solve.count) : topN(documents, count);\n\n  function topN(docs, n) {\n    if (!Array.isArray(docs)) return [];\n    const toTime = (v) => {\n      if (v instanceof Date) return v.getTime();\n      if (typeof v === 'number') return v;\n      const t = Date.parse(v);\n      return Number.isNaN(t) ? -Infinity : t;\n    };\n    return docs\n      .map((doc, i) => ({ doc, i, t: toTime(doc && doc.lastEdited) }))\n      .sort((a, b) => (b.t - a.t) || (a.i - b.i))\n      .slice(0, Math.max(0, n))\n      .map((x) => x.doc);\n  }\n}"
+}

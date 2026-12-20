@@ -81,5 +81,16 @@ const report=['# M7 • '+mode,'',
   'Synthetic requests expanded by Claude Code. Separate tool-less Sonnet CLI processes build and judge in disposable folders. A receives the raw ticket. B receives only approved text. The judge sees code and all expanded criteria, without the request, key or arm. Counts are static judgments of implemented lines, not execution tests. Same model family, small repeated sample. Additional behavior outside the key is not counted.',
   '',...Object.entries(totals).map(([arm,t])=>arm+' built '+t.extra+'/'+extra+' extra and '+t.required+'/'+required+' required lines.'),
   '','|Ticket|Run|Arm|Extra|Required|','|---|---|---|---|---|',...rows];
+const checksPath=root+'/'+mode+'-checks.json';
+if(existsSync(checksPath)){
+  const checks=read(checksPath);
+  if(checks.mode!==mode || checks.missing.length || checks.rows.length!==rows.length)
+    throw Error('Incomplete examples. Review code and rerun check.js for '+mode);
+  const failures=checks.rows.filter(r=>!r.pass);
+  report.push('', '## Original request examples', '', checks.summary.join('. ')+'.',
+    'Each build ran one example. See ['+mode+' checks]('+mode+'-checks.json) for actual outputs.');
+  if(failures.length)report.push('Failed builds: '+failures.map(r=>r.file).join(', ')+'. The comparison fails the requested behavior guardrail.');
+  if(mode==='standin')report.push('The approved text retained “count” but lost “five”. Both B implementations returned every document. The blind judge credited the first for sorting and slicing. Both orders B builds passed the date example despite failing static review. See [interpretation](README.md).');
+}
 writeFileSync(root+'/RESULT.md',report.join('\n')+'\n');
 console.log(report.join('\n'));
