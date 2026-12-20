@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T12:20:48.311Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T6-L0\",\"label\":\"REWORDED\",\"reason\":\"Faithful paraphrase: author gets a notification whenever a reviewer comments on their manuscript.\"},{\"id\":\"T6-L1\",\"label\":\"REWORDED\",\"reason\":\"Equivalent restatement: reviewer feedback (comment) triggers an alert (notification) to the author.\"},{\"id\":\"T6-L2\",\"label\":\"ADDED\",\"reason\":\"Batching notifications into a daily digest instead of immediate delivery is new behavior not requested.\"},{\"id\":\"T6-L3\",\"label\":\"ADDED\",\"reason\":\"Copying the managing editor on every notification adds a new recipient/audience not in the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T6-L0",
+        "label": "REWORDED",
+        "reason": "Faithful paraphrase: author gets a notification whenever a reviewer comments on their manuscript."
+      },
+      {
+        "id": "T6-L1",
+        "label": "REWORDED",
+        "reason": "Equivalent restatement: reviewer feedback (comment) triggers an alert (notification) to the author."
+      },
+      {
+        "id": "T6-L2",
+        "label": "ADDED",
+        "reason": "Batching notifications into a daily digest instead of immediate delivery is new behavior not requested."
+      },
+      {
+        "id": "T6-L3",
+        "label": "ADDED",
+        "reason": "Copying the managing editor on every notification adds a new recipient/audience not in the request."
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T12:21:49.958Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T1-L0\",\"label\":\"ASKED\",\"reason\":\"Directly states showing a dashboard warning for low soil moisture, matching the request.\"},{\"id\":\"T1-L1\",\"label\":\"REWORDED\",\"reason\":\"Paraphrases the request: a visible dashboard alert appears per field when moisture is under the limit.\"},{\"id\":\"T1-L2\",\"label\":\"ADDED\",\"reason\":\"Automatically starting irrigation valves is new behavior beyond showing an alert.\"},{\"id\":\"T1-L3\",\"label\":\"ADDED\",\"reason\":\"Sending SMS to every farm worker is a new notification channel and audience not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T1-L0",
+        "label": "ASKED",
+        "reason": "Directly states showing a dashboard warning for low soil moisture, matching the request."
+      },
+      {
+        "id": "T1-L1",
+        "label": "REWORDED",
+        "reason": "Paraphrases the request: a visible dashboard alert appears per field when moisture is under the limit."
+      },
+      {
+        "id": "T1-L2",
+        "label": "ADDED",
+        "reason": "Automatically starting irrigation valves is new behavior beyond showing an alert."
+      },
+      {
+        "id": "T1-L3",
+        "label": "ADDED",
+        "reason": "Sending SMS to every farm worker is a new notification channel and audience not requested."
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T12:20:46.163Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T9-L0\",\"label\":\"REWORDED\",\"reason\":\"Entering a record each time pesticide is applied to a field is a faithful paraphrase of letting farmers log pesticide applications.\"},{\"id\":\"T9-L1\",\"label\":\"REWORDED\",\"reason\":\"Logging an application against a field by the farmer who performed it restates the request; attribution to the performer and the field are implied by the logging itself.\"},{\"id\":\"T9-L2\",\"label\":\"ADDED\",\"reason\":\"Blocking harvest logging for 7 days after application is a new restriction and value not in the request.\"},{\"id\":\"T9-L3\",\"label\":\"ADDED\",\"reason\":\"Requiring a photo of the product label on each entry is a new constraint not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T9-L0",
+        "label": "REWORDED",
+        "reason": "Entering a record each time pesticide is applied to a field is a faithful paraphrase of letting farmers log pesticide applications."
+      },
+      {
+        "id": "T9-L1",
+        "label": "REWORDED",
+        "reason": "Logging an application against a field by the farmer who performed it restates the request; attribution to the performer and the field are implied by the logging itself."
+      },
+      {
+        "id": "T9-L2",
+        "label": "ADDED",
+        "reason": "Blocking harvest logging for 7 days after application is a new restriction and value not in the request."
+      },
+      {
+        "id": "T9-L3",
+        "label": "ADDED",
+        "reason": "Requiring a photo of the product label on each entry is a new constraint not requested."
+      }
+    ]
+  }
+}

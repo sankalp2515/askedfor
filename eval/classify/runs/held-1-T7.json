@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T12:20:45.004Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T7-L0\",\"label\":\"REWORDED\",\"reason\":\"Paraphrases staff scanning pallets on arrival, adding only that the scan registers the pallet as received, which is what scanning on arrival means.\"},{\"id\":\"T7-L1\",\"label\":\"REWORDED\",\"reason\":\"Same behavior as the request: scanning at the dock marks the pallet as arrived.\"},{\"id\":\"T7-L2\",\"label\":\"ADDED\",\"reason\":\"The scan-on-arrival part is requested, but flagging pallets with damaged packaging for quarantine is a new feature.\"},{\"id\":\"T7-L3\",\"label\":\"ADDED\",\"reason\":\"The scan-on-arrival part is requested, but the once-per-24-hours scan limit is a new constraint.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T7-L0",
+        "label": "REWORDED",
+        "reason": "Paraphrases staff scanning pallets on arrival, adding only that the scan registers the pallet as received, which is what scanning on arrival means."
+      },
+      {
+        "id": "T7-L1",
+        "label": "REWORDED",
+        "reason": "Same behavior as the request: scanning at the dock marks the pallet as arrived."
+      },
+      {
+        "id": "T7-L2",
+        "label": "ADDED",
+        "reason": "The scan-on-arrival part is requested, but flagging pallets with damaged packaging for quarantine is a new feature."
+      },
+      {
+        "id": "T7-L3",
+        "label": "ADDED",
+        "reason": "The scan-on-arrival part is requested, but the once-per-24-hours scan limit is a new constraint."
+      }
+    ]
+  }
+}

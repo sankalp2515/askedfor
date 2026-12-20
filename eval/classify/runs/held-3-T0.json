@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T12:21:43.019Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T0-L0\",\"label\":\"REWORDED\",\"reason\":\"Automatic retry up to 3 times on network failure is a faithful, narrowed form of 'add retry for failed song uploads'.\"},{\"id\":\"T0-L1\",\"label\":\"REWORDED\",\"reason\":\"Auto re-send after connectivity loss with a three-retry cap restates the retry request with the same limit as line 0.\"},{\"id\":\"T0-L2\",\"label\":\"ADDED\",\"reason\":\"Emailing the artist's label manager after each failed attempt is a new notification feature not requested.\"},{\"id\":\"T0-L3\",\"label\":\"ADDED\",\"reason\":\"Specifies 5 retries and re-encoding to 128 kbps MP3 before each attempt, which are new values and behavior not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T0-L0",
+        "label": "REWORDED",
+        "reason": "Automatic retry up to 3 times on network failure is a faithful, narrowed form of 'add retry for failed song uploads'."
+      },
+      {
+        "id": "T0-L1",
+        "label": "REWORDED",
+        "reason": "Auto re-send after connectivity loss with a three-retry cap restates the retry request with the same limit as line 0."
+      },
+      {
+        "id": "T0-L2",
+        "label": "ADDED",
+        "reason": "Emailing the artist's label manager after each failed attempt is a new notification feature not requested."
+      },
+      {
+        "id": "T0-L3",
+        "label": "ADDED",
+        "reason": "Specifies 5 retries and re-encoding to 128 kbps MP3 before each attempt, which are new values and behavior not requested."
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T12:22:13.336Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T7-L0\",\"label\":\"REWORDED\",\"reason\":\"Faithfully restates scanning pallets on arrival, with the barcode and registering as received as natural detail.\"},{\"id\":\"T7-L1\",\"label\":\"REWORDED\",\"reason\":\"Scanning at the dock to mark a pallet arrived is a paraphrase of scanning pallets on arrival.\"},{\"id\":\"T7-L2\",\"label\":\"ADDED\",\"reason\":\"The flagging of damaged packaging for quarantine is a new feature not in the request.\"},{\"id\":\"T7-L3\",\"label\":\"ADDED\",\"reason\":\"The once-per-24-hours scan limit is a new constraint not in the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T7-L0",
+        "label": "REWORDED",
+        "reason": "Faithfully restates scanning pallets on arrival, with the barcode and registering as received as natural detail."
+      },
+      {
+        "id": "T7-L1",
+        "label": "REWORDED",
+        "reason": "Scanning at the dock to mark a pallet arrived is a paraphrase of scanning pallets on arrival."
+      },
+      {
+        "id": "T7-L2",
+        "label": "ADDED",
+        "reason": "The flagging of damaged packaging for quarantine is a new feature not in the request."
+      },
+      {
+        "id": "T7-L3",
+        "label": "ADDED",
+        "reason": "The once-per-24-hours scan limit is a new constraint not in the request."
+      }
+    ]
+  }
+}

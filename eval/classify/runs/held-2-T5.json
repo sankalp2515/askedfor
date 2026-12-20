@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T12:21:24.416Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T5-L0\",\"label\":\"REWORDED\",\"reason\":\"Recording each crate's weight at harvest is a faithful paraphrase of tracking harvest weight per crate.\"},{\"id\":\"T5-L1\",\"label\":\"REWORDED\",\"reason\":\"Storing a weight against every harvest crate when picked restates the request.\"},{\"id\":\"T5-L2\",\"label\":\"ADDED\",\"reason\":\"Kilogram units are fine, but the 25 kg rejection limit is a new constraint not requested.\"},{\"id\":\"T5-L3\",\"label\":\"ADDED\",\"reason\":\"Automatic quality grade assignment based on weight is a new feature not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T5-L0",
+        "label": "REWORDED",
+        "reason": "Recording each crate's weight at harvest is a faithful paraphrase of tracking harvest weight per crate."
+      },
+      {
+        "id": "T5-L1",
+        "label": "REWORDED",
+        "reason": "Storing a weight against every harvest crate when picked restates the request."
+      },
+      {
+        "id": "T5-L2",
+        "label": "ADDED",
+        "reason": "Kilogram units are fine, but the 25 kg rejection limit is a new constraint not requested."
+      },
+      {
+        "id": "T5-L3",
+        "label": "ADDED",
+        "reason": "Automatic quality grade assignment based on weight is a new feature not requested."
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T12:21:13.009Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T3-L0\",\"label\":\"REWORDED\",\"reason\":\"Showing the expected delivery window on the tracking page is a faithful paraphrase of showing estimated delivery time.\"},{\"id\":\"T3-L1\",\"label\":\"REWORDED\",\"reason\":\"Showing when the package is projected to arrive on the tracking page restates the request.\"},{\"id\":\"T3-L2\",\"label\":\"ADDED\",\"reason\":\"Rescheduling delivery to a different day is a new feature not requested.\"},{\"id\":\"T3-L3\",\"label\":\"ADDED\",\"reason\":\"Rounding to the nearest full day rather than an hourly window is a new constraint not in the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T3-L0",
+        "label": "REWORDED",
+        "reason": "Showing the expected delivery window on the tracking page is a faithful paraphrase of showing estimated delivery time."
+      },
+      {
+        "id": "T3-L1",
+        "label": "REWORDED",
+        "reason": "Showing when the package is projected to arrive on the tracking page restates the request."
+      },
+      {
+        "id": "T3-L2",
+        "label": "ADDED",
+        "reason": "Rescheduling delivery to a different day is a new feature not requested."
+      },
+      {
+        "id": "T3-L3",
+        "label": "ADDED",
+        "reason": "Rounding to the nearest full day rather than an hourly window is a new constraint not in the request."
+      }
+    ]
+  }
+}

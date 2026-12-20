@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T12:21:23.432Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T4-L0\",\"label\":\"REWORDED\",\"reason\":\"Faithfully restates exporting a setlist to PDF, with the songs in performance order as the natural content.\"},{\"id\":\"T4-L1\",\"label\":\"REWORDED\",\"reason\":\"Paraphrases a PDF export that lists the setlist's tracks in play order.\"},{\"id\":\"T4-L2\",\"label\":\"ADDED\",\"reason\":\"Appends each song's chord chart on a separate page, which was not requested.\"},{\"id\":\"T4-L3\",\"label\":\"ADDED\",\"reason\":\"Introduces a limit of 20 songs per setlist, a constraint not in the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T4-L0",
+        "label": "REWORDED",
+        "reason": "Faithfully restates exporting a setlist to PDF, with the songs in performance order as the natural content."
+      },
+      {
+        "id": "T4-L1",
+        "label": "REWORDED",
+        "reason": "Paraphrases a PDF export that lists the setlist's tracks in play order."
+      },
+      {
+        "id": "T4-L2",
+        "label": "ADDED",
+        "reason": "Appends each song's chord chart on a separate page, which was not requested."
+      },
+      {
+        "id": "T4-L3",
+        "label": "ADDED",
+        "reason": "Introduces a limit of 20 songs per setlist, a constraint not in the request."
+      }
+    ]
+  }
+}

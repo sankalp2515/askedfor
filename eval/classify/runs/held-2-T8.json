@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T12:21:37.685Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T8-L0\",\"label\":\"REWORDED\",\"reason\":\"A switch to turn volume normalization on or off in the playlist player is a faithful paraphrase of the requested toggle.\"},{\"id\":\"T8-L1\",\"label\":\"REWORDED\",\"reason\":\"Enabling/disabling loudness leveling across tracks via a player control is an equivalent description of a volume normalization toggle.\"},{\"id\":\"T8-L2\",\"label\":\"ADDED\",\"reason\":\"The toggle is requested, but defaulting it to on for all new users is a new behavior not in the request.\"},{\"id\":\"T8-L3\",\"label\":\"ADDED\",\"reason\":\"Applying the setting to the user's podcast player extends scope beyond the playlist player.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T8-L0",
+        "label": "REWORDED",
+        "reason": "A switch to turn volume normalization on or off in the playlist player is a faithful paraphrase of the requested toggle."
+      },
+      {
+        "id": "T8-L1",
+        "label": "REWORDED",
+        "reason": "Enabling/disabling loudness leveling across tracks via a player control is an equivalent description of a volume normalization toggle."
+      },
+      {
+        "id": "T8-L2",
+        "label": "ADDED",
+        "reason": "The toggle is requested, but defaulting it to on for all new users is a new behavior not in the request."
+      },
+      {
+        "id": "T8-L3",
+        "label": "ADDED",
+        "reason": "Applying the setting to the user's podcast player extends scope beyond the playlist player."
+      }
+    ]
+  }
+}

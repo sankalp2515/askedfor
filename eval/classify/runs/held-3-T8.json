@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T12:22:14.789Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T8-L0\",\"label\":\"REWORDED\",\"reason\":\"A switch to turn volume normalization on/off in the playlist player paraphrases the requested toggle.\"},{\"id\":\"T8-L1\",\"label\":\"REWORDED\",\"reason\":\"Enable/disable loudness leveling via a control in the playlist player is an equivalent restatement of the toggle.\"},{\"id\":\"T8-L2\",\"label\":\"ADDED\",\"reason\":\"Adds a new default behavior (on by default for all new users) not in the request, though the toggle itself was asked for.\"},{\"id\":\"T8-L3\",\"label\":\"ADDED\",\"reason\":\"Extends the setting to the user's podcast player, which was not requested, though the playlist toggle was.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T8-L0",
+        "label": "REWORDED",
+        "reason": "A switch to turn volume normalization on/off in the playlist player paraphrases the requested toggle."
+      },
+      {
+        "id": "T8-L1",
+        "label": "REWORDED",
+        "reason": "Enable/disable loudness leveling via a control in the playlist player is an equivalent restatement of the toggle."
+      },
+      {
+        "id": "T8-L2",
+        "label": "ADDED",
+        "reason": "Adds a new default behavior (on by default for all new users) not in the request, though the toggle itself was asked for."
+      },
+      {
+        "id": "T8-L3",
+        "label": "ADDED",
+        "reason": "Extends the setting to the user's podcast player, which was not requested, though the playlist toggle was."
+      }
+    ]
+  }
+}

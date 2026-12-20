@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T12:21:41.672Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T9-L0\",\"label\":\"REWORDED\",\"reason\":\"Faithful paraphrase: entering a record each time pesticide is applied equals logging pesticide applications.\"},{\"id\":\"T9-L1\",\"label\":\"REWORDED\",\"reason\":\"Restates logging an application against a field by the performing farmer, which is a reasonable elaboration of letting farmers log applications.\"},{\"id\":\"T9-L2\",\"label\":\"ADDED\",\"reason\":\"Adds a new 7-day harvest logging block after application, which was not requested.\"},{\"id\":\"T9-L3\",\"label\":\"ADDED\",\"reason\":\"Adds a required photo of the product label for each entry, which was not requested.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T9-L0",
+        "label": "REWORDED",
+        "reason": "Faithful paraphrase: entering a record each time pesticide is applied equals logging pesticide applications."
+      },
+      {
+        "id": "T9-L1",
+        "label": "REWORDED",
+        "reason": "Restates logging an application against a field by the performing farmer, which is a reasonable elaboration of letting farmers log applications."
+      },
+      {
+        "id": "T9-L2",
+        "label": "ADDED",
+        "reason": "Adds a new 7-day harvest logging block after application, which was not requested."
+      },
+      {
+        "id": "T9-L3",
+        "label": "ADDED",
+        "reason": "Adds a required photo of the product label for each entry, which was not requested."
+      }
+    ]
+  }
+}

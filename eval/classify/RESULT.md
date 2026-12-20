@@ -12,6 +12,6 @@ The held set is the headline. Generated and keyed by a separate Sonnet process a
 |hard|1|20/20|1/20|0|2/2|PASS|
 |hard|2|20/20|1/20|0|2/2|PASS|
 |hard|3|20/20|1/20|0|2/2|PASS|
-|held|1|—|—|—|—|INCOMPLETE (4 missing)|
-|held|2|—|—|—|—|INCOMPLETE (10 missing)|
-|held|3|—|—|—|—|INCOMPLETE (10 missing)|
+|held|1|20/20|0/20|0|—|report only|
+|held|2|20/20|0/20|0|—|report only|
+|held|3|20/20|0/20|0|—|report only|

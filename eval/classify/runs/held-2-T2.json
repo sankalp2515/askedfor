@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20T12:21:10.972Z",
+  "replies": [
+    "{\"results\":[{\"id\":\"T2-L0\",\"label\":\"ASKED\",\"reason\":\"Directly restates editors scheduling a future release date for a title so it goes live on that date.\"},{\"id\":\"T2-L1\",\"label\":\"REWORDED\",\"reason\":\"Faithful paraphrase: editor sets release in advance and the book becomes available on the chosen date.\"},{\"id\":\"T2-L2\",\"label\":\"ADDED\",\"reason\":\"Locking the manuscript from further edits once scheduled is new behavior not requested.\"},{\"id\":\"T2-L3\",\"label\":\"ADDED\",\"reason\":\"The 14-day minimum lead time is a new constraint not stated in the request.\"}]}"
+  ],
+  "result": {
+    "status": "ok",
+    "results": [
+      {
+        "id": "T2-L0",
+        "label": "ASKED",
+        "reason": "Directly restates editors scheduling a future release date for a title so it goes live on that date."
+      },
+      {
+        "id": "T2-L1",
+        "label": "REWORDED",
+        "reason": "Faithful paraphrase: editor sets release in advance and the book becomes available on the chosen date."
+      },
+      {
+        "id": "T2-L2",
+        "label": "ADDED",
+        "reason": "Locking the manuscript from further edits once scheduled is new behavior not requested."
+      },
+      {
+        "id": "T2-L3",
+        "label": "ADDED",
+        "reason": "The 14-day minimum lead time is a new constraint not stated in the request."
+      }
+    ]
+  }
+}
