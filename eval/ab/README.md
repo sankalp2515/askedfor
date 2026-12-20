@@ -10,3 +10,7 @@ Run from the project root using Node 22 and an already authenticated Claude CLI.
 - Do not credit a reduction if the agent also loses the requested functionality. Inspect raw judgments for partial implementation or accidental behavior. No claim of a universal effect or enforcing agent compliance.
 
 After reviewing the saved code for safety, run node eval/ab/check.js (or add --live) on Node with permission support. This supplemental check executes saved functions on ordinary examples of the original requests. It reports missing runs explicitly. Do not treat partial results as a final comparison. The precommitted key and blind judgment remain separate.
+
+### Interpretation note before the recent-documents runs
+
+Both orders B judges used the unrequested UTC policy from bullet 3 when grading the requested inclusive range in bullet 1. Both built functions pass the simple date-only example, which does not exercise time-zone boundaries. The second B review also disagrees with its own explanation for excluded bullet 6. Retain the original judgments and key. Show both static counts and executed examples, and avoid claiming preservation of every requested behavior. Generated implementations are compared, not production deployments.

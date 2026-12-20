@@ -1,8 +1,6 @@
 {
   "mode": "standin",
   "missing": [
-    "orders-2-A",
-    "orders-2-B",
     "recent-1-A",
     "recent-2-A",
     "recent-1-B",
@@ -178,7 +176,37 @@
       ]
     },
     {
+      "file": "orders-2-A",
+      "arm": "A",
+      "pass": true,
+      "actual": [
+        {
+          "status": "paid",
+          "placedAt": "2026-03-01"
+        },
+        {
+          "status": "paid",
+          "placedAt": "2026-03-03"
+        }
+      ]
+    },
+    {
       "file": "orders-1-B",
+      "arm": "B",
+      "pass": true,
+      "actual": [
+        {
+          "status": "paid",
+          "placedAt": "2026-03-01"
+        },
+        {
+          "status": "paid",
+          "placedAt": "2026-03-03"
+        }
+      ]
+    },
+    {
+      "file": "orders-2-B",
       "arm": "B",
       "pass": true,
       "actual": [
@@ -194,7 +222,7 @@
     }
   ],
   "summary": [
-    "A passed 3/3",
-    "B passed 3/3"
+    "A passed 4/4",
+    "B passed 4/4"
   ]
 }
