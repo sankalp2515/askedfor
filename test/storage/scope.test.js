@@ -93,6 +93,12 @@ test('ADF bullet list becomes one line per item', () => {
     ] },
     { type: 'paragraph', content: [] }
   ] };
-  assert.equal(adfToText(doc), 'Scope\nExport CSV\nLast 12 months\nNested item');
+  assert.equal(adfToText(doc), '# Scope\n- Export CSV\n- Last 12 months\n- Nested item');
+  assert.deepEqual(splitRequirements(adfToText(doc)).map(l => l.text), ['Export CSV', 'Last 12 months', 'Nested item']);
+  const multi = { type: 'doc', content: [
+    { type: 'heading', content: [{ type: 'text', text: 'Customer export controls' }] },
+    { type: 'bulletList', content: [{ type: 'listItem', content: [{ type: 'paragraph', content: [
+      { type: 'text', text: 'Export as CSV. Include totals.' }, { type: 'hardBreak' }, { type: 'text', text: 'Max 5 MB.' }] }] }] }] };
+  assert.deepEqual(splitRequirements(adfToText(multi)).map(l => l.text), ['Export as CSV. Include totals. Max 5 MB.']);
   assert.equal(adfToText(null), '');
 });

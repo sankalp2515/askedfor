@@ -1,4 +1,5 @@
 // get_approved_scope logic with its Forge dependencies injected, so it can be tested offline.
+// Every response has the same shape (docs/contracts.md §4) plus `instruction` and, on failure, `error`.
 import { splitRequirements } from '../classify/split.js';
 import { computeScope } from '../storage/scope.js';
 
@@ -8,26 +9,35 @@ export const GUIDE = {
   approved: 'Build only the approved lines.',
   pending: 'Build only the approved lines. Some added lines are waiting for a human decision; do not build them.',
   stale: 'The ticket changed after it was checked. Build only the approved lines; changed lines need a new check and approval.',
-  not_checked: 'This ticket has not been checked. Nothing is approved; ask a human to run AskedFor on it before building.'
+  not_checked: 'Nothing is approved for this ticket. Ask a human to run AskedFor on it before building.'
 };
+
+function response(issueKey, scope, error) {
+  const status = scope?.status || 'not_checked';
+  const out = { issueKey, status, approved: scope?.approved || [], withheld: scope?.withheld || [],
+    request: scope?.request || '', checkedAt: scope?.checkedAt || null, instruction: GUIDE[status] };
+  if (error) out.error = error;
+  return out;
+}
 
 export function makeGetApprovedScope({ readIssue, loadRecord }) {
   return async function getApprovedScope(payload) {
     const issueKey = String(payload?.issueKey || '').trim().toUpperCase();
-    if (!KEY.test(issueKey)) {
-      return { issueKey, status: 'not_checked', approved: [], withheld: [], instruction: GUIDE.not_checked,
-        error: 'Pass a Jira issue key such as ASK-12.' };
-    }
+    if (!KEY.test(issueKey)) return response(issueKey, null, 'Pass a Jira issue key such as ASK-12.');
     let issue;
     try {
       issue = await readIssue(issueKey);
     } catch (e) {
-      return { issueKey, status: 'not_checked', approved: [], withheld: [], instruction: GUIDE.not_checked,
-        error: e?.status === 404 ? 'Issue not found, or you do not have permission to see it.' : 'Could not read the issue.' };
+      return response(issueKey, null, e?.status === 404
+        ? 'Issue not found, or you do not have permission to see it.' : 'Could not read the issue from Jira.');
     }
-    let record = null;
-    try { record = await loadRecord(issue.id); } catch { record = null; }
-    const scope = computeScope(record, splitRequirements(issue.descriptionText));
-    return { issueKey: issue.key, summary: issue.summary, ...scope, instruction: GUIDE[scope.status] };
+    const live = splitRequirements(issue.descriptionText);
+    let record;
+    try {
+      record = await loadRecord(issue.id);
+    } catch {
+      return response(issue.key, computeScope(null, live), 'AskedFor storage is unavailable; treat nothing as approved.');
+    }
+    return response(issue.key, computeScope(record, live));
   };
 }

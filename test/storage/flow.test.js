@@ -50,7 +50,7 @@ test('demo path: added line withheld, approved after decision, withheld again af
   assert.equal(scope.withheld[0].why, 'added_not_approved');
 
   const added = s.rows.find(r => r.label === 'ADDED');
-  s = await w.actions.decide('10001', { hash: added.hash, decision: 'approved' }, 'owner');
+  s = await w.actions.decide('10001', { requestHash: s.requestHash, checkedAt: s.checkedAt, hash: added.hash, decision: 'approved' }, 'owner');
   assert.equal(s.status, 'approved');
   scope = await w.mcp({ issueKey: 'ASK-1' });
   assert.equal(scope.status, 'approved');
@@ -69,7 +69,7 @@ test('a viewer without edit rights cannot save, check or approve', async () => {
   const s = await w.actions.check('10001');
   w.as('viewer');
   const hash = s.rows.find(r => r.label === 'ADDED').hash;
-  await assert.rejects(w.actions.decide('10001', { hash, decision: 'approved' }, 'viewer'), /permission/);
+  await assert.rejects(w.actions.decide('10001', { requestHash: s.requestHash, checkedAt: s.checkedAt, hash, decision: 'approved' }, 'viewer'), /permission/);
   await assert.rejects(w.actions.saveRequest('10001', { request: 'x' }), /permission/);
   await assert.rejects(w.actions.check('10001'), /permission/);
   assert.equal((await w.actions.state('10001')).canEdit, false);
@@ -160,7 +160,7 @@ test('duplicate lines are handled and both need approval', async () => {
   await w.actions.saveRequest('10001', { request: REQUEST });
   const s = await w.actions.check('10001');
   assert.equal(s.rows.length, 2);
-  await w.actions.decide('10001', { hash: s.rows[0].hash, decision: 'approved' }, 'owner');
+  await w.actions.decide('10001', { requestHash: s.requestHash, checkedAt: s.checkedAt, hash: s.rows[0].hash, decision: 'approved' }, 'owner');
   assert.equal((await w.mcp({ issueKey: 'ASK-1' })).approved.length, 2);
   w.issue.descriptionText += '\nAdmins receive a weekly email';
   const after = await w.mcp({ issueKey: 'ASK-1' });
@@ -172,7 +172,7 @@ test('approvals do not survive a changed request', async () => {
   const w = world();
   await w.actions.saveRequest('10001', { request: REQUEST });
   let s = await w.actions.check('10001');
-  await w.actions.decide('10001', { hash: s.rows.find(r => r.label === 'ADDED').hash, decision: 'approved' }, 'owner');
+  await w.actions.decide('10001', { requestHash: s.requestHash, checkedAt: s.checkedAt, hash: s.rows.find(r => r.label === 'ADDED').hash, decision: 'approved' }, 'owner');
   await w.actions.saveRequest('10001', { request: 'CSV export only, nothing else.' });
   s = await w.actions.check('10001');
   assert.equal(s.status, 'pending');
@@ -184,10 +184,97 @@ test('a dropped line stays withheld even if a recheck calls it REWORDED', async 
     id: l.id, label: /weekly/.test(l.text) && !flip ? 'ADDED' : 'REWORDED', reason: 'x' })) }) });
   await w.actions.saveRequest('10001', { request: REQUEST });
   const s = await w.actions.check('10001');
-  await w.actions.decide('10001', { hash: s.rows.find(r => r.label === 'ADDED').hash, decision: 'dropped' }, 'owner');
+  await w.actions.decide('10001', { requestHash: s.requestHash, checkedAt: s.checkedAt, hash: s.rows.find(r => r.label === 'ADDED').hash, decision: 'dropped' }, 'owner');
   flip = true;
   await w.actions.check('10001');
   const scope = await w.mcp({ issueKey: 'ASK-1' });
   assert.ok(scope.withheld.some(x => x.why === 'dropped'));
   assert.equal(scope.approved.length, 2);
+});
+
+test('a drop made while a check is running is kept', async () => {
+  let w;
+  let inFlight = null;
+  const model = async m => {
+    const { lines } = JSON.parse(m[1].content);
+    if (inFlight) { await inFlight(); inFlight = null; }
+    return JSON.stringify({ results: lines.map(l => ({ id: l.id, label: /weekly/.test(l.text) ? 'ADDED' : 'REWORDED', reason: 'x' })) });
+  };
+  w = world({ model });
+  await w.actions.saveRequest('10001', { request: REQUEST });
+  const s = await w.actions.check('10001');
+  const hash = s.rows.find(r => r.label === 'ADDED').hash;
+  await w.actions.decide('10001', { requestHash: s.requestHash, checkedAt: s.checkedAt, hash, decision: 'approved' }, 'owner');
+  const s2 = await w.actions.state('10001');
+  inFlight = () => w.actions.decide('10001', { requestHash: s2.requestHash, checkedAt: s2.checkedAt, hash, decision: 'dropped' }, 'pm2');
+  await w.actions.check('10001');
+  const scope = await w.mcp({ issueKey: 'ASK-1' });
+  assert.ok(scope.withheld.some(x => x.why === 'dropped'));
+  assert.ok(!scope.approved.some(a => /weekly/.test(a.text)));
+});
+
+test('a check of an old request cannot overwrite a newer request', async () => {
+  let swap = null;
+  const w = world({ model: async m => {
+    if (swap) { await swap(); swap = null; }
+    return JSON.stringify({ results: JSON.parse(m[1].content).lines.map(l => ({ id: l.id, label: 'ASKED', reason: 'x' })) });
+  } });
+  await w.actions.saveRequest('10001', { request: REQUEST });
+  swap = () => w.actions.saveRequest('10001', { request: 'Only a CSV button, nothing more.' });
+  await assert.rejects(w.actions.check('10001'), /changed while checking/);
+  const scope = await w.mcp({ issueKey: 'ASK-1' });
+  assert.equal(scope.request, 'Only a CSV button, nothing more.');
+  assert.equal(scope.approved.length, 0);
+});
+
+test('a decision from an out-of-date panel is rejected', async () => {
+  const w = world();
+  await w.actions.saveRequest('10001', { request: REQUEST });
+  const old = await w.actions.check('10001');
+  await w.actions.saveRequest('10001', { request: 'CSV export, plus a weekly admin email.' });
+  await w.actions.check('10001');
+  const hash = old.rows.find(r => r.label === 'ADDED').hash;
+  await assert.rejects(w.actions.decide('10001', { requestHash: old.requestHash, checkedAt: old.checkedAt, hash, decision: 'approved' }, 'owner'), /changed this scope/);
+  assert.equal((await w.mcp({ issueKey: 'ASK-1' })).status, 'pending');
+});
+
+test('a case-only edit to an approved line withholds it', async () => {
+  const w = world({ description: 'Admins manage it at /Admin weekly', model: async m =>
+    JSON.stringify({ results: JSON.parse(m[1].content).lines.map(l => ({ id: l.id, label: 'ADDED', reason: 'x' })) }) });
+  await w.actions.saveRequest('10001', { request: REQUEST });
+  let s = await w.actions.check('10001');
+  await w.actions.decide('10001', { requestHash: s.requestHash, checkedAt: s.checkedAt, hash: s.rows[0].hash, decision: 'approved' }, 'owner');
+  assert.equal((await w.mcp({ issueKey: 'ASK-1' })).approved.length, 1);
+  w.issue.descriptionText = 'Admins manage it at /admin weekly';
+  assert.equal((await w.mcp({ issueKey: 'ASK-1' })).approved.length, 0);
+  await w.actions.check('10001');
+  const after = await w.mcp({ issueKey: 'ASK-1' });
+  assert.equal(after.approved.length, 0);
+  assert.equal(after.withheld[0].why, 'added_not_approved');
+});
+
+test('a failed check after a good one leaves nothing approved', async () => {
+  const w = world();
+  await w.actions.saveRequest('10001', { request: REQUEST });
+  await w.actions.check('10001');
+  assert.equal((await w.mcp({ issueKey: 'ASK-1' })).approved.length, 2);
+  w.issue.descriptionText = Array.from({ length: 61 }, (_, i) => `Requirement number ${i}`).join('\n');
+  await assert.rejects(w.actions.check('10001'), /60/);
+  w.issue.descriptionText = DESC;
+  const scope = await w.mcp({ issueKey: 'ASK-1' });
+  assert.equal(scope.status, 'not_checked');
+  assert.equal(scope.approved.length, 0);
+});
+
+test('every MCP response has the full shape', async () => {
+  const w = world();
+  const keys = ['issueKey', 'status', 'approved', 'withheld', 'request', 'checkedAt', 'instruction'];
+  const broken = makeGetApprovedScope({ readIssue: async () => ({ id: '1', key: 'ASK-1', descriptionText: DESC }),
+    loadRecord: async () => { throw new Error('kvs down'); } });
+  for (const r of [await w.mcp({ issueKey: 'bad key' }), await w.mcp({ issueKey: 'ASK-404' }),
+    await w.mcp({ issueKey: 'ASK-1' }), await broken({ issueKey: 'ASK-1' })]) {
+    for (const k of keys) assert.ok(k in r, k);
+    assert.equal(r.summary, undefined);
+  }
+  assert.match((await broken({ issueKey: 'ASK-1' })).error, /storage/);
 });

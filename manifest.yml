@@ -41,15 +41,22 @@ resources:
 permissions:
   scopes:
     - read:jira-work
-    - read:jira-user
     - storage:app
   external:
     fetch:
       backend:
         - address: https://generativelanguage.googleapis.com
 app:
+  rovo:
+    tag: askedfor
+    description: Approved scope for Jira tickets, so coding agents build only what a human asked for
+    keywords:
+      - scope
+      - approval
+      - requirements
+      - jira
   runtime:
-    name: nodejs26.x
+    name: nodejs24.x
     memoryMB: 256
     architecture: arm64
   id: ari:cloud:ecosystem::app/c3f40bc5-af61-41b3-98d7-ec42b332efa4
