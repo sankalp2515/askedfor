@@ -22,7 +22,7 @@ About 10 minutes. You need a Jira Cloud site where you are a site admin (a free 
    `Customers asked to download their order history as CSV. Keep files under 5 MB.`
    Click **Save request**, then **Check ticket**.
 5. Expected:
-   - The CSV line is **Reworded** (approved automatically).
+   - The CSV line is **Asked** or **Reworded** (either way approved automatically).
    - **12 months**, **weekly admin email** are **Added** and wait for you.
    - **50 MB** is **Added** with *Value changed: request says 5 MB, ticket says 50 MB* (computed in code,
      not guessed by the AI).

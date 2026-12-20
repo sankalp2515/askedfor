@@ -4,6 +4,9 @@ import ForgeReconciler, {
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
 
+// units.js normalises to lower case for comparison; show storage units the usual way (5 MB).
+const unitCase = v => String(v ?? '').replace(/\b([kmgtp]b)\b/gi, u => u.toUpperCase());
+
 const LABEL = { ASKED: ['success', 'Asked'], REWORDED: ['success', 'Reworded'], ADDED: ['moved', 'Added'] };
 const STATUS = {
   approved: ['success', 'Approved scope ready for agents'],
@@ -27,7 +30,7 @@ function Row({ row, canDecide, busy, checked, onDecide }) {
         </Inline>
         <Text>{row.text}</Text>
         {row.valueChange && (
-          <Text size="small">Value changed: request says <Strong>{row.valueChange.request}</Strong>, ticket says <Strong>{row.valueChange.ticket}</Strong></Text>
+          <Text size="small">Value changed: request says <Strong>{unitCase(row.valueChange.request)}</Strong>, ticket says <Strong>{unitCase(row.valueChange.ticket)}</Strong></Text>
         )}
         {row.reason && !row.valueChange && <Text size="small" color="color.text.subtlest">{row.reason}</Text>}
         {row.decidedAt && <Text size="small" color="color.text.subtlest">Decided {when(row.decidedAt)}</Text>}

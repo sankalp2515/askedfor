@@ -1,7 +1,7 @@
 // Chooses the model behind classify(). Default: Forge LLM (data stays on Atlassian).
 // ASKEDFOR_LLM=gemini is for our own testing on synthetic tickets only (owner decision, 20 Dec).
 import { chat } from '@forge/llm';
-import api from '@forge/api';
+import { fetch as forgeFetch } from '@forge/api';
 
 const FORGE_MODEL = process.env.ASKEDFOR_FORGE_MODEL || 'claude-sonnet-5-5';
 const GEMINI_MODEL = process.env.ASKEDFOR_GEMINI_MODEL || 'gemini-2.5-flash';
@@ -17,7 +17,7 @@ async function forgeLlm(messages) {
 async function geminiLlm(messages) {
   const system = messages.filter(m => m.role === 'system').map(m => m.content).join('\n');
   const user = messages.filter(m => m.role !== 'system').map(m => m.content).join('\n');
-  const res = await api.fetch(
+  const res = await forgeFetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
