@@ -35,13 +35,15 @@ About 10 minutes. You need a Jira Cloud site where you are a site admin (a free 
 
 ## 3. Try the agent hand-off (5 minutes)
 
-1. Turn on the tools: admin.atlassian.com → Apps → Sites → your site → Connected apps → **AskedFor** →
-   turn on **Get approved scope**.
+1. Turn on the tools: admin.atlassian.com → Apps → Sites → your site → Connected apps → **AskedFor**
+   (it may be listed in lower case) → View app details → **Tools** → make sure *Expose tools to MCP-compatible
+   apps* is enabled.
 2. Either:
    - **Rovo:** Rovo → Create agent → Skip to manual → Tools → Add tools → Connected apps → AskedFor →
      *Get approved scope*. Publish, then ask the agent: `What may I build for <your issue key>?`
    - **Claude Code / any MCP client:** add `https://mcp.atlassian.com/forge/c3f40bc5-af61-41b3-98d7-ec42b332efa4`
-     as a remote MCP server and ask `Implement <your issue key>`. The optional
+     as a remote MCP server, sign in with your Atlassian account and ask `Implement <your issue key>`.
+     In Claude Code: `claude mcp add --transport http askedfor <that URL>`, then `claude mcp login askedfor`. The optional
      [skills/askedfor/SKILL.md](../skills/askedfor/SKILL.md) tells the agent to call the tool first.
 3. Expected: `approved` holds the CSV, 12-month and 5 MB lines; `withheld` holds the admin email (`dropped`).
 4. **The key moment:** edit the 12-month line in Jira to `The export covers the last 36 months` and ask

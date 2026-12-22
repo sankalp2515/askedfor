@@ -6,11 +6,12 @@ AskedFor is an Atlassian Forge app for Jira, built for Codegeist 2026.
 
 When an AI expands a short request into a full ticket, AskedFor keeps the original request beside it and marks
 every requirement as *asked for*, *reworded* or *added*. The author approves or drops each addition in one pass.
-Coding agents then read only the approved version through the app's MCP server (`rovo:mcp`), so they build what
-was asked for and nothing else. If the ticket changes later, the changed lines are withheld until someone checks
+Coding agents then read only the approved version through the app's MCP server (`rovo:mcp`), with
+instructions to build only that. If the ticket changes later, the changed lines are withheld until someone checks
 them again.
 
-Status: in development (December 2026).
+AskedFor tells agents what is approved; it cannot force an agent to obey. If a limit in the original request is missing
+from the approved lines, the tool tells the agent to stop and ask instead of guessing.
 
 ## How it works
 
