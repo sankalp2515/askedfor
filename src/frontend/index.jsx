@@ -65,7 +65,8 @@ const App = () => {
       }
       return next;
     } catch (e) {
-      setError(e?.message || 'Something went wrong.');
+      // Forge prefixes resolver errors; show only our message.
+      setError(String(e?.message || '').replace(/^There was an error invoking the function - /, '') || 'Something went wrong.');
       // Show the current truth after any failure, e.g. a conflict with another reviewer.
       try { setData(await invoke('getState')); } catch { /* keep the old view */ }
     } finally { setBusy(false); }
