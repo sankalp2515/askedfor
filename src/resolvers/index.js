@@ -15,6 +15,6 @@ const resolver = new Resolver();
 resolver.define('getState', ({ context }) => actions.state(issueOf(context)));
 resolver.define('saveRequest', ({ payload, context }) => actions.saveRequest(issueOf(context), payload));
 resolver.define('check', ({ context }) => actions.check(issueOf(context)));
-resolver.define('decide', ({ payload, context }) => actions.decide(issueOf(context), payload, context.accountId));
+resolver.define('decide', ({ payload, context }) => actions.decide(issueOf(context), payload));
 
 export const handler = resolver.getDefinitions();

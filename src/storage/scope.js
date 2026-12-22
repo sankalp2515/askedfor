@@ -42,15 +42,16 @@ export function withClassification(record, { lines, descriptionText, result, now
     }) };
 }
 
+// Who decided is not stored: AskedFor keeps no account IDs.
 // Approve needs a checked ADDED line. Drop and undo work on any checked line.
-export function withDecision(record, { hash, decision, by, now }) {
+export function withDecision(record, { hash, decision, now }) {
   const line = record?.classifiedAt ? record.lines?.find(l => l.hash === hash) : null;
   if (!line) throw new Error('That line is not part of the current check. Refresh and try again.');
   if (decision === 'approved' && line.label !== 'ADDED') throw new Error('Only an added line needs approval.');
   if (decision !== 'approved' && decision !== 'dropped' && decision !== 'clear') throw new Error('Unknown decision.');
   const decisions = { ...record.decisions };
   if (decision === 'clear') delete decisions[hash];
-  else decisions[hash] = { decision, by, at: now, text: line.text };
+  else decisions[hash] = { decision, at: now, text: line.text };
   return { ...record, decisions, rev: bump(record) };
 }
 

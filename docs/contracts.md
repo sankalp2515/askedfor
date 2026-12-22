@@ -60,7 +60,7 @@ Each issue has one record in Forge storage under the key `askedfor:<issueId>`:
 { request: string, requestHash: string,
   classifiedAt: string, descriptionHash: string,        // at the time of classification
   lines: { id, hash, text, label, reason, valueChange? }[],
-  decisions: { [lineHash]: { decision: 'approved' | 'dropped', by: accountId, at: iso } } }
+  decisions: { [lineHash]: { decision: 'approved' | 'dropped', at: iso, text: string } } }
 ```
 
 - Approved scope = the ASKED and REWORDED lines, plus the ADDED lines with an `approved` decision for the line's

@@ -91,7 +91,7 @@ export function makeActions({ readIssue, canEdit, load, save, llm, modelName = (
 
     // The panel sends what it showed (requestHash, checkedAt); a decision made on an
     // out-of-date view is rejected, and the line must still be in the live ticket.
-    async decide(issueId, payload, accountId) {
+    async decide(issueId, payload) {
       await requireEdit(issueId);
       const issue = await readIssue(issueId);
       const record = await load(issueId);
@@ -103,8 +103,7 @@ export function makeActions({ readIssue, canEdit, load, save, llm, modelName = (
       if (!live.some(l => checkedLineFor(record, l))) {
         throw conflict('That line changed in the ticket since the check. Check again before deciding.');
       }
-      await save(issueId, withDecision(record, { hash: payload.hash, decision: payload.decision,
-        by: accountId, now: now() }));
+      await save(issueId, withDecision(record, { hash: payload.hash, decision: payload.decision, now: now() }));
       return state(issueId);
     }
   };

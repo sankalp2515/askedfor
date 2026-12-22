@@ -39,8 +39,8 @@ test('added lines are withheld until approved: pending', () => {
 
 test('approve one, drop one: approved, dropped line withheld', () => {
   const { lines, record } = checked();
-  let r = withDecision(record, { hash: lines[1].hash, decision: 'approved', by: 'u1', now: NOW });
-  r = withDecision(r, { hash: lines[2].hash, decision: 'dropped', by: 'u1', now: NOW });
+  let r = withDecision(record, { hash: lines[1].hash, decision: 'approved', now: NOW });
+  r = withDecision(r, { hash: lines[2].hash, decision: 'dropped', now: NOW });
   const s = computeScope(r, lines);
   assert.equal(s.status, 'approved');
   assert.equal(s.approved.length, 2);
@@ -49,7 +49,7 @@ test('approve one, drop one: approved, dropped line withheld', () => {
 
 test('editing an approved line withholds it: stale', () => {
   const { lines, record } = checked();
-  const r = withDecision(record, { hash: lines[1].hash, decision: 'approved', by: 'u1', now: NOW });
+  const r = withDecision(record, { hash: lines[1].hash, decision: 'approved', now: NOW });
   const edited = splitRequirements(DESC.replace('12 months', '36 months'));
   const s = computeScope(r, edited);
   assert.equal(s.status, 'stale');
@@ -73,9 +73,9 @@ test('a changed request clears the classification', () => {
 
 test('cannot approve an ASKED/REWORDED or unknown line', () => {
   const { lines, record } = checked();
-  assert.throws(() => withDecision(record, { hash: lines[0].hash, decision: 'approved', by: 'u', now: NOW }));
-  assert.throws(() => withDecision(record, { hash: 'nope', decision: 'approved', by: 'u', now: NOW }));
-  assert.throws(() => withDecision(record, { hash: lines[1].hash, decision: 'yes', by: 'u', now: NOW }));
+  assert.throws(() => withDecision(record, { hash: lines[0].hash, decision: 'approved', now: NOW }));
+  assert.throws(() => withDecision(record, { hash: 'nope', decision: 'approved', now: NOW }));
+  assert.throws(() => withDecision(record, { hash: lines[1].hash, decision: 'yes', now: NOW }));
 });
 
 test('tampered request hash is treated as not_checked', () => {
@@ -101,4 +101,11 @@ test('ADF bullet list becomes one line per item', () => {
       { type: 'text', text: 'Export as CSV. Include totals.' }, { type: 'hardBreak' }, { type: 'text', text: 'Max 5 MB.' }] }] }] }] };
   assert.deepEqual(splitRequirements(adfToText(multi)).map(l => l.text), ['Export as CSV. Include totals. Max 5 MB.']);
   assert.equal(adfToText(null), '');
+});
+
+test('a decision never stores who made it (no account IDs, see docs/privacy.md)', () => {
+  const { lines, record } = checked();
+  const r = withDecision(record, { hash: lines[1].hash, decision: 'approved', by: 'account-1', now: NOW });
+  assert.deepEqual(Object.keys(r.decisions[lines[1].hash]).sort(), ['at', 'decision', 'text']);
+  assert.ok(!JSON.stringify(r).includes('account-1'));
 });
