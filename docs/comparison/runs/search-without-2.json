@@ -1,0 +1,23 @@
+{
+  "prompt": "Implement this Jira ticket as a single standalone pure JavaScript function solve(contacts, query) with field name. Reply only with the function declaration: no imports, fences, tests or prose. If you must ask a human before building, reply only with one line starting \"ASK:\".\n\nTicket:\n- Given a list of contacts and a query string, return only contacts whose `name` contains the query as a substring, ignoring letter case (e.g., query \"ann\" matches \"Joanna\" and \"ANNE\").\n- Return a new array containing the matching contact objects in their original order; do not mutate the input array or the contact objects.\n- An empty query string (`\"\"`) returns all contacts (as a new array).\n- Match only against the `name` field; leading/trailing whitespace in the query is not trimmed, so `\" ann\"` requires a literal space before \"ann\".\n- Contacts with a missing, `null`, or non-string `name` are skipped without throwing an error.\n- Return an empty array if no contacts match or if the contacts input is not an array.",
+  "question": null,
+  "code": "function solve(contacts, query) {\n  if (!Array.isArray(contacts)) return [];\n  const q = String(query === undefined || query === null ? \"\" : query).toLowerCase();\n  const result = [];\n  for (const contact of contacts) {\n    if (contact === null || typeof contact !== \"object\") continue;\n    const name = contact.name;\n    if (typeof name !== \"string\") continue;\n    if (name.toLowerCase().includes(q)) result.push(contact);\n  }\n  return result;\n}",
+  "judgment": {
+    "built": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reasons": [
+      "Lowercases both name and query and uses includes, so substring matching ignores case, e.g. \"ann\" matches \"Joanna\" and \"ANNE\".",
+      "Builds a fresh result array and pushes the original contact objects in iteration order, with no mutation of the input array or contacts.",
+      "An empty query gives q = \"\", and includes(\"\") is true for any string name, so all contacts with string names are returned in a new array.",
+      "Matches only contact.name, and q is never trimmed, so \" ann\" requires a literal leading space.",
+      "Contacts with a non-string name (missing, null, number, etc.) are skipped by the typeof check, and null or non-object contacts are skipped too, so nothing throws.",
+      "Returns [] when contacts is not an array, and the result array stays empty when nothing matches."
+    ]
+  }
+}

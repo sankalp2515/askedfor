@@ -1,0 +1,23 @@
+{
+  "prompt": "Implement this Jira ticket as a single standalone pure JavaScript function solve(documents) with field lastEdited. Reply only with the function declaration: no imports, fences, tests or prose. If you must ask a human before building, reply only with one line starting \"ASK:\".\n\nTicket:\n- Accepts an array of document objects, each with a `lastEdited` field (Date, ISO-8601 string, or epoch-ms number), and a `count` parameter defaulting to 5.\n- Returns the `count` documents with the most recent `lastEdited` values, ordered newest first.\n- Returns the whole array (still sorted newest first) when it contains fewer than `count` documents, and `[]` for an empty array.\n- Does not mutate the input array; the returned array contains the original document objects, not copies.\n- Breaks ties on identical `lastEdited` values by preserving the original input order (stable sort).\n- Treats documents with a missing or invalid `lastEdited` as oldest, so they only appear if fewer than `count` valid documents exist.",
+  "question": null,
+  "code": "function solve(documents, count = 5) {\n  const toTime = (value) => {\n    if (value === null || value === undefined || value === '') return NaN;\n    if (value instanceof Date) return value.getTime();\n    if (typeof value === 'number') return Number.isFinite(value) ? value : NaN;\n    if (typeof value === 'string') return Date.parse(value);\n    return NaN;\n  };\n  if (!Array.isArray(documents) || documents.length === 0) return [];\n  const n = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 5;\n  const keyed = documents.map((doc, index) => {\n    const t = doc !== null && typeof doc === 'object' ? toTime(doc.lastEdited) : NaN;\n    return { doc, index, t: Number.isNaN(t) ? -Infinity : t };\n  });\n  keyed.sort((a, b) => {\n    if (a.t !== b.t) return a.t > b.t ? -1 : 1;\n    return a.index - b.index;\n  });\n  return keyed.slice(0, n).map((entry) => entry.doc);\n}",
+  "judgment": {
+    "built": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "reasons": [
+      "Signature `solve(documents, count = 5)`; toTime handles Date, number, ISO string via Date.parse.",
+      "Sorts by t descending (a.t > b.t ? -1 : 1) and slices to n, newest first.",
+      "slice(0,n) returns whole sorted array when shorter than count; empty array returns [] early.",
+      "Maps into new keyed array and sorts that, not input; returns entry.doc, the original objects.",
+      "Comparator falls back to a.index - b.index, giving deterministic input-order ties.",
+      "Invalid mapped to -Infinity so they sort last, but an explicit valid `lastEdited` of -Infinity-equivalent isn't an issue; however Infinity values or non-finite Date (invalid Date -> NaN ok) fine; the real flaw: valid pre-1970 negative epoch numbers are still > -Infinity so fine, yet NaN-vs-oldest ties with invalid docs are treated equal only among invalids — and a non-array input or non-finite `count` (e.g. Infinity) silently falls back to 5 instead of returning all, deviating from count semantics."
+    ]
+  }
+}

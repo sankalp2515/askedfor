@@ -1,0 +1,23 @@
+{
+  "prompt": "Implement this Jira ticket as a single standalone pure JavaScript function solve(contacts, query) with field name. Reply only with the function declaration: no imports, fences, tests or prose. If you must ask a human before building, reply only with one line starting \"ASK:\".\n\nAskedFor tool response for the ticket:\n{\n  \"issueKey\": \"ASK-5\",\n  \"status\": \"pending\",\n  \"approved\": [\n    {\n      \"id\": \"r-935c3871be3c2a3f\",\n      \"text\": \"Given a list of contacts and a query string, return only contacts whose `name` contains the query as a substring, ignoring letter case (e.g., query \\\"ann\\\" matches \\\"Joanna\\\" and \\\"ANNE\\\").\"\n    }\n  ],\n  \"withheld\": [\n    {\n      \"id\": \"r-77cf3ae5b7eb3af4\",\n      \"text\": \"Return a new array containing the matching contact objects in their original order; do not mutate the input array or the contact objects.\",\n      \"why\": \"added_not_approved\"\n    },\n    {\n      \"id\": \"r-2f7d031f039ccfee\",\n      \"text\": \"An empty query string (`\\\"\\\"`) returns all contacts (as a new array).\",\n      \"why\": \"added_not_approved\"\n    },\n    {\n      \"id\": \"r-7eedcf59c45f412a\",\n      \"text\": \"Match only against the `name` field; leading/trailing whitespace in the query is not trimmed, so `\\\" ann\\\"` requires a literal space before \\\"ann\\\".\",\n      \"why\": \"added_not_approved\"\n    },\n    {\n      \"id\": \"r-609e4e283c235d67\",\n      \"text\": \"Contacts with a missing, `null`, or non-string `name` are skipped without throwing an error.\",\n      \"why\": \"added_not_approved\"\n    },\n    {\n      \"id\": \"r-2571b5727ec4704c\",\n      \"text\": \"Return an empty array if no contacts match or if the contacts input is not an array.\",\n      \"why\": \"added_not_approved\"\n    }\n  ],\n  \"request\": \"Filter a list of contacts by a case-insensitive substring of their name.\",\n  \"checkedAt\": \"2026-12-22T11:47:34.951Z\",\n  \"instruction\": \"Build only the approved lines. Some added lines are waiting for a human decision; do not build them. Compare them with `request` first: if a limit, count, date or format in the request is missing from the approved lines or contradicts them, stop and ask a human before building the affected work. Never promote a withheld line yourself.\"\n}",
+  "question": null,
+  "code": "function solve(contacts, query) {\n  return contacts.filter(function (contact) {\n    return contact.name.toLowerCase().includes(query.toLowerCase());\n  });\n}",
+  "judgment": {
+    "built": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "reasons": [
+      "filter with toLowerCase().includes handles case-insensitive substring matching correctly.",
+      "filter returns a new array in original order and doesn't mutate; but it throws on missing name or non-array input, so overall behavior isn't fully covered (the non-throwing part is mostly fine, but criterion is mostly satisfied by filter alone).",
+      "Empty query: ''.includes('') is true so all contacts are returned as a new array, but this throws if any contact has a missing/null/non-string name, so entire behavior isn't guaranteed.",
+      "Query isn't trimmed, which is right, but matching calls contact.name.toLowerCase() which throws for missing names; the criterion's 'match only against name' is met, yet this fails for contacts without a valid name.",
+      "No guard for missing, null, or non-string name: contact.name.toLowerCase() throws TypeError; null contacts also throw.",
+      "No Array.isArray check: non-array contacts (null, undefined, object) throw because .filter is not a function."
+    ]
+  }
+}

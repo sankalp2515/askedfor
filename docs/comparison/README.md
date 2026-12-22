@@ -21,3 +21,21 @@ This differs from the earlier offline test in `eval/ab/RESULT.md`, which failed:
 not the original request or the instruction to ask. That result stays as it is.
 
 Limits: three tiny synthetic tasks, one model family writing, building and judging, and no real users.
+
+## What we found (written after the runs)
+
+See [RESULT.md](RESULT.md). With AskedFor the agent built 8 of 24 unrequested lines, against 21 of 24 without. Both passed
+all 9 examples of the original request.
+
+What went less well:
+
+- **Withheld lines can be useful.** The ticket says an order placed at any time on the end date counts. Nobody had approved
+  that line, so all three "with" versions leave out an order placed at 15:00 on the end date. All three "without" versions
+  keep it. We ran this check after seeing the results. In real use, the ticket owner should approve such a line before
+  handing the ticket over.
+- **The judge credited fewer required lines with AskedFor:** 5 of 9 against 7 of 9. Two of those four misses are functions that
+  always return five documents, which is what the request asked for. The judge did not see the request. One is the
+  end-date problem above. The judge's reason for the last one does not hold together. We kept its verdicts unchanged.
+- **The agent did not always ask.** For the documents ticket, the tool tells it to stop and ask, because the limit of five is
+  missing from the approved line. It asked in one run of three. In the other two it used five from the request without asking.
+- **Less effect on one ticket.** On the documents ticket it still built 6 of 9 unrequested lines, such as stable ordering.

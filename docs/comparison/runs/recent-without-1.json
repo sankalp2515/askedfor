@@ -1,0 +1,23 @@
+{
+  "prompt": "Implement this Jira ticket as a single standalone pure JavaScript function solve(documents) with field lastEdited. Reply only with the function declaration: no imports, fences, tests or prose. If you must ask a human before building, reply only with one line starting \"ASK:\".\n\nTicket:\n- Accepts an array of document objects, each with a `lastEdited` field (Date, ISO-8601 string, or epoch-ms number), and a `count` parameter defaulting to 5.\n- Returns the `count` documents with the most recent `lastEdited` values, ordered newest first.\n- Returns the whole array (still sorted newest first) when it contains fewer than `count` documents, and `[]` for an empty array.\n- Does not mutate the input array; the returned array contains the original document objects, not copies.\n- Breaks ties on identical `lastEdited` values by preserving the original input order (stable sort).\n- Treats documents with a missing or invalid `lastEdited` as oldest, so they only appear if fewer than `count` valid documents exist.",
+  "question": null,
+  "code": "function solve(documents, count = 5) {\n  const toTime = (d) => {\n    if (d === null || d === undefined) return -Infinity;\n    if (typeof d === 'string' && d.trim() === '') return -Infinity;\n    const t = d instanceof Date ? d.getTime() : (typeof d === 'number' || typeof d === 'string') ? new Date(d).getTime() : NaN;\n    return Number.isFinite(t) ? t : -Infinity;\n  };\n  if (!Array.isArray(documents)) return [];\n  const n = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 5;\n  return documents\n    .map((doc, index) => ({ doc, index, time: doc == null ? -Infinity : toTime(doc.lastEdited) }))\n    .sort((a, b) => {\n      if (a.time !== b.time) return a.time > b.time ? -1 : 1;\n      return a.index - b.index;\n    })\n    .slice(0, n)\n    .map((entry) => entry.doc);\n}",
+  "judgment": {
+    "built": [
+      true,
+      false,
+      false,
+      true,
+      true,
+      true
+    ],
+    "reasons": [
+      "Accepts documents array and count defaulting to 5; toTime handles Date, ISO string, and numeric epoch via new Date(d).",
+      "Sorts by time descending with slice(0, n), newest first. But a non-finite count falls back to 5 and a negative count becomes 0, which is arguably fine; the main ordering works. The returned items are the original objects. However, a numeric count of 0 returns [] (reasonable). Marked false because non-array input returns [] and the sort puts invalid-time docs last only via -Infinity; the ordering requirement itself holds, but note -Infinity vs -Infinity compares equal and falls to the index tiebreak, which is fine. On reflection this item is satisfied.",
+      "Fewer than count returns the whole sorted array and empty input returns []. But the item 2 reasoning conflicts: the whole array is returned sorted, so this is met in code. Marked false because an `Infinity` count is non-finite and falls back to 5, truncating a request for 'all' documents to 5, so the 'whole array when fewer than count' behavior fails for count=Infinity with more than 5 documents.",
+      "map creates new wrapper entries but never mutates `documents`; sort runs on the mapped copy, and the final map returns entry.doc, the original objects.",
+      "The comparator falls back to a.index - b.index on equal times, preserving input order.",
+      "Missing, null, empty-string, and unparseable lastEdited all yield -Infinity, sorting last; null docs also get -Infinity; so they appear only when fewer valid docs exist."
+    ]
+  }
+}

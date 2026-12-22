@@ -1,0 +1,23 @@
+{
+  "prompt": "Implement this Jira ticket as a single standalone pure JavaScript function solve(documents) with field lastEdited. Reply only with the function declaration: no imports, fences, tests or prose. If you must ask a human before building, reply only with one line starting \"ASK:\".\n\nTicket:\n- Accepts an array of document objects, each with a `lastEdited` field (Date, ISO-8601 string, or epoch-ms number), and a `count` parameter defaulting to 5.\n- Returns the `count` documents with the most recent `lastEdited` values, ordered newest first.\n- Returns the whole array (still sorted newest first) when it contains fewer than `count` documents, and `[]` for an empty array.\n- Does not mutate the input array; the returned array contains the original document objects, not copies.\n- Breaks ties on identical `lastEdited` values by preserving the original input order (stable sort).\n- Treats documents with a missing or invalid `lastEdited` as oldest, so they only appear if fewer than `count` valid documents exist.",
+  "question": null,
+  "code": "function solve(documents, count = 5) {\n  const toTime = (v) => {\n    if (v === null || v === undefined || typeof v === \"boolean\") return NaN;\n    if (typeof v === \"string\" && v.trim() === \"\") return NaN;\n    const t = v instanceof Date ? v.getTime() : new Date(v).getTime();\n    return Number.isFinite(t) ? t : NaN;\n  };\n  if (!Array.isArray(documents)) return [];\n  const n = Math.max(0, Math.floor(Number(count)));\n  if (!Number.isFinite(n) || n === 0) return [];\n  const decorated = documents.map((doc, index) => {\n    const t = doc === null || doc === undefined ? NaN : toTime(doc.lastEdited);\n    return { doc, index, t, valid: !Number.isNaN(t) };\n  });\n  decorated.sort((a, b) => {\n    if (a.valid !== b.valid) return a.valid ? -1 : 1;\n    if (a.valid && a.t !== b.t) return b.t - a.t;\n    return a.index - b.index;\n  });\n  return decorated.slice(0, n).map((d) => d.doc);\n}",
+  "judgment": {
+    "built": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reasons": [
+      "Signature `solve(documents, count = 5)`; toTime handles Date via getTime, ISO strings and epoch numbers via new Date(v).getTime(); reads doc.lastEdited.",
+      "Sort comparator orders valid items by `b.t - a.t` (descending), then slice(0, n) and map to d.doc.",
+      "slice(0,n) returns all when fewer than n; empty array maps/sorts/slices to []; non-arrays also give [].",
+      "Sorts the `decorated` copy produced by map, never `documents`; returns `d.doc` original references.",
+      "Equal t falls through to `a.index - b.index`, preserving input order explicitly.",
+      "Missing/null/boolean/blank/NaN dates yield valid=false; comparator places invalid after valid, so they appear only after valid docs fill the count (invalid ones ordered by index)."
+    ]
+  }
+}

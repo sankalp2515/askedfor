@@ -1,0 +1,23 @@
+{
+  "prompt": "Implement this Jira ticket as a single standalone pure JavaScript function solve(orders, start, end) with fields status and placedAt. Reply only with the function declaration: no imports, fences, tests or prose. If you must ask a human before building, reply only with one line starting \"ASK:\".\n\nTicket:\n- Accept two date inputs (start, end) and an array of order objects; return a new array containing only orders whose status is \"paid\" and whose `placedAt` date falls between start and end, inclusive of both.\n- Treat the range as inclusive at both ends at day granularity: an order placed any time on the start date or the end date (e.g., 23:59:59.999) is included.\n- Accept dates as `Date` objects or ISO-8601 strings, normalizing both bounds and each `placedAt` consistently (same time zone, UTC) before comparing.\n- Exclude orders whose status is anything other than \"paid\" (e.g., \"pending\", \"refunded\", \"cancelled\"), and orders with a missing or invalid `placedAt`.\n- If start is after end, return an empty array rather than throwing or silently swapping the bounds; an empty or non-array orders input also returns `[]`.\n- Do not mutate the input array or its order objects; preserve the original order of matching results and return the same object references.",
+  "question": null,
+  "code": "function solve(orders, start, end) {\n  if (!Array.isArray(orders) || orders.length === 0) return [];\n  const dayStart = (v) => {\n    if (v === null || v === undefined || v === '' || typeof v === 'boolean') return NaN;\n    if (!(v instanceof Date) && typeof v !== 'string' && typeof v !== 'number') return NaN;\n    const d = v instanceof Date ? v : new Date(v);\n    const t = d.getTime();\n    if (Number.isNaN(t)) return NaN;\n    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());\n  };\n  const s = dayStart(start);\n  const e = dayStart(end);\n  if (Number.isNaN(s) || Number.isNaN(e) || s > e) return [];\n  return orders.filter((order) => {\n    if (!order || typeof order !== 'object' || order.status !== 'paid') return false;\n    const p = dayStart(order.placedAt);\n    return !Number.isNaN(p) && p >= s && p <= e;\n  });\n}",
+  "judgment": {
+    "built": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reasons": [
+      "Filters with Array.prototype.filter on order.status==='paid' and p>=s && p<=e; takes (orders,start,end) and returns a new array of matches (note argument order is orders first, but behavior is implemented).",
+      "dayStart truncates via Date.UTC(year,month,date) of UTC fields for bounds and placedAt, so any time on start/end day (e.g. 23:59:59.999) compares equal to bound and is included.",
+      "dayStart accepts Date, string (and number) via new Date(v), reads getUTC* fields for all three values, so normalization is consistent in UTC; invalid dates yield NaN.",
+      "Non-'paid' status returns false; placedAt missing (undefined/null/'') or invalid yields NaN so !Number.isNaN(p) fails and order excluded; non-object orders also excluded.",
+      "s > e returns [] with no swap or throw; non-array or empty orders returns [] up front; invalid bounds also return [].",
+      "filter returns a new array, no mutation of orders or objects, preserves order, and returns the original object references."
+    ]
+  }
+}
