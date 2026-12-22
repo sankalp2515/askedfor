@@ -8,8 +8,9 @@ About 10 minutes. You need a Jira Cloud site where you are a site admin (a free 
 2. Click **Get app**, pick your site and click **Install**. This can take a few minutes on a brand-new site. If the page says
    *Installation failed*, the first attempt may still be running: wait five minutes and check a work item before you retry.
    Then reload any open Jira tab. AskedFor asks for two permissions: read Jira work items
-   (`read:jira-work`) and app storage (`storage:app`). Its AI check runs on Atlassian's built-in Forge
-   AI; ticket text is not sent anywhere else.
+   (`read:jira-work`) and app storage (`storage:app`). Its AI check runs on a Claude
+   model that Atlassian hosts for Forge apps, and AskedFor has no servers of its own. If you turn on the agent tool in section 3, the AI client
+   you connect receives the original request and the approved and withheld lines. See [privacy.md](privacy.md).
 
 ## 2. Try the panel (2 minutes)
 
@@ -52,6 +53,7 @@ About 10 minutes. You need a Jira Cloud site where you are a site admin (a free 
      reasons, and the status.` Click **Publish**, open your work item, click **Ask Rovo**, pick your agent and ask:
      `What may I build for this ticket?`
 3. Expected: `approved` holds the CSV, 12-month and 5 MB lines; `withheld` holds the admin email (`dropped`).
+   The reply also holds the original `request` and an `instruction` to build only approved work.
 4. **The key moment:** edit the 12-month line in Jira to `The export covers the last 36 months` and ask
    the agent again **without** touching AskedFor. An open panel turns red by itself within a few seconds. That line is now withheld as `changed_since_check`, and the
    status is `stale`. Approval does not survive an edit nobody reviewed.
@@ -70,7 +72,7 @@ About 10 minutes. You need a Jira Cloud site where you are a site admin (a free 
 
 ## Known limits
 
-- English tickets; one AI call checks up to 60 lines.
+- English tickets; one batched AI call checks up to 60 lines, retried at most once if the call fails or the output is invalid.
 - Two people saving the same ticket at the same moment: one save wins, the other is rejected with a message to
   refresh and retry.
 - AskedFor does not add back a constraint the ticket lost. The tool returns the original `request` and tells the

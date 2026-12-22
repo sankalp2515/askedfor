@@ -20,7 +20,9 @@ The request and ticket text can contain personal data if someone types it there,
 - To check a ticket, AskedFor sends the original request and the ticket lines to the Claude model that Atlassian hosts for
   Forge apps.
 - If a site admin turns on the app's agent tool, an AI client that a user connects can ask for a ticket's scope.
-  The app then returns the original request and the approved and withheld lines, using that user's own Jira permissions.
+  Rovo agents on your site can use the same tool.
+  The app then returns the original request, the approved and withheld lines with reasons, and instructions for the agent, using
+  that user's own Jira permissions.
   What the client does with the answer is covered by that client's own policy.
 
 AskedFor has no servers of its own, sends no data to other external services, and has no advertising or tracking.
