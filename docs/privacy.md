@@ -24,6 +24,7 @@ The request and ticket text can contain personal data if someone types it there,
   What the client does with the answer is covered by that client's own policy.
 
 AskedFor has no servers of its own, sends no data to other external services, and has no advertising or tracking.
+AskedFor's own code writes no log messages. Forge keeps standard technical logs, such as errors, which help us fix problems.
 Site admins control Atlassian's own analytics and log sharing for the app in Atlassian Administration.
 
 ## Permissions
