@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import ForgeReconciler, {
   Box, Button, ButtonGroup, Heading, Inline, Lozenge, SectionMessage, Spinner, Stack, Strong, Text, TextArea
 } from '@forge/react';
-import { invoke } from '@forge/bridge';
+import { events, invoke } from '@forge/bridge';
 
 // units.js normalises to lower case for comparison; show storage units the usual way (5 MB).
 const unitCase = v => String(v ?? '').replace(/\b([kmgtp]b)\b/gi, u => u.toUpperCase());
@@ -54,8 +54,10 @@ const App = () => {
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
+  const turn = useRef(0); // changes when an action starts or ends, so a slower background refresh is discarded
 
   const run = async (name, payload) => {
+    turn.current += 1;
     setBusy(true); setError(null);
     try {
       const next = await invoke(name, payload);
@@ -69,10 +71,22 @@ const App = () => {
       setError(String(e?.message || '').replace(/^There was an error invoking the function - /, '') || 'Something went wrong.');
       // Show the current truth after any failure, e.g. a conflict with another reviewer.
       try { setData(await invoke('getState')); } catch { /* keep the old view */ }
-    } finally { setBusy(false); }
+    } finally { turn.current += 1; setBusy(false); }
   };
 
   useEffect(() => { run('getState').then(d => d && setDraft(d.request || '')); }, []);
+
+  // Jira tells the panel when the issue is edited: show the new status without a click. The draft is left alone.
+  useEffect(() => {
+    const subscription = events.on('JIRA_ISSUE_CHANGED', async () => {
+      const started = turn.current;
+      try {
+        const next = await invoke('getState');
+        if (turn.current === started) setData(next);
+      } catch { /* keep the old view; Refresh still works */ }
+    });
+    return () => { subscription.then(s => s.unsubscribe()).catch(() => {}); };
+  }, []);
 
   if (!data && !error) return <Spinner label="Loading AskedFor" />;
   if (!data) return <SectionMessage appearance="error"><Text>{error}</Text></SectionMessage>;
@@ -106,7 +120,7 @@ const App = () => {
           </ButtonGroup>
         ) : <Text size="small">You can view this scope. Changing it needs permission to edit the issue.</Text>}
         {changed && data.checkedAt && <Text size="small">Save the request to check again. Decisions are paused until then.</Text>}
-        {data.lineCount === 0 && <Text size="small">The description is empty, so there is nothing to check yet.</Text>}
+        {data.lineCount === 0 && <Text size="small">The description is empty, so there is nothing to check yet. Just added one? Click Refresh.</Text>}
         {data.tooMany && <Text size="small">This description has {data.lineCount} lines; AskedFor checks up to 60. Split the ticket.</Text>}
       </Stack>
 
