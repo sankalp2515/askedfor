@@ -36,8 +36,8 @@ About 10 minutes. You need a Jira Cloud site where you are a site admin (a free 
 ## 3. Try the agent hand-off (5 minutes)
 
 1. Turn on the tools: admin.atlassian.com → Apps → Sites → your site → Connected apps → **AskedFor**
-   (it may be listed in lower case) → View app details → **Tools** → make sure *Expose tools to MCP-compatible
-   apps* is enabled.
+   (it may be listed in lower case) → View app details → scroll to **Tools** → *Expose tools to MCP-compatible
+   apps* → **Enable tools**. Atlassian turns this off by default for every new installation.
 2. Either:
    - **Rovo:** Rovo → Create agent → Skip to manual → Tools → Add tools → Connected apps → AskedFor →
      *Get approved scope*. Publish, then ask the agent: `What may I build for <your issue key>?`
