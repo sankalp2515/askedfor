@@ -77,7 +77,9 @@ returns:
 { issueKey, status: 'approved' | 'pending' | 'stale' | 'not_checked',
   approved: { id, text }[],        // the only lines an agent may build
   withheld: { id, text, why: 'added_not_approved' | 'dropped' | 'changed_since_check' | 'not_checked' }[],
-  request: string, checkedAt: string }
+  request: string, checkedAt: string | null,
+  instruction: string,             // what the agent must do for this status
+  error?: string }
 ```
 
 - `approved`: every line has been checked and no added line is waiting for a decision.
@@ -85,6 +87,8 @@ returns:
 - `stale`: the live description has lines that were not in the last check.
 - `not_checked`: no request was captured, the request has changed, or the check failed.
 - A missing request or a failed check never counts as approval.
+- If a constraint in `request` is missing from `approved` or contradicted by it, the agent stops and asks. Withheld
+  lines are never promoted automatically (22 Dec).
 
 ## 5. A/B evidence (`eval/ab/`, Codex)
 

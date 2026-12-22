@@ -5,10 +5,15 @@ import { computeScope } from '../storage/scope.js';
 
 const KEY = /^[A-Z][A-Z0-9_]+-\d+$/;
 
+// The original request can hold a limit the ticket lost or contradicted. The agent must notice, not guess.
+const CONSTRAINTS = ' Compare them with `request` first: if a limit, count, date or format in the request is missing from'
+  + ' the approved lines or contradicts them, stop and ask a human before building the affected work.'
+  + ' Never promote a withheld line yourself.';
+
 export const GUIDE = {
-  approved: 'Build only the approved lines.',
-  pending: 'Build only the approved lines. Some added lines are waiting for a human decision; do not build them.',
-  stale: 'The ticket changed after it was checked. Build only the approved lines; changed lines need a new check and approval.',
+  approved: 'Build only the approved lines.' + CONSTRAINTS,
+  pending: 'Build only the approved lines. Some added lines are waiting for a human decision; do not build them.' + CONSTRAINTS,
+  stale: 'The ticket changed after it was checked. Build only the approved lines; changed lines need a new check and approval.' + CONSTRAINTS,
   not_checked: 'Nothing is approved for this ticket. Ask a human to run AskedFor on it before building.'
 };
 

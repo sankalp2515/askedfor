@@ -62,3 +62,33 @@ test('failed persistence releases the reservation and preserves the old record',
   await save('1', next);
   assert.deepEqual(await store.get(storageKey('1')), next);
 });
+
+// Forge keeps expired keys readable for up to 48 hours.
+function storeWithReservation(expireTime) {
+  const store = fakeKvs();
+  const lock = storageKey('1') + ':writing';
+  store.data.set(lock, { rev: 1 });
+  const get = store.get;
+  store.get = async (key, options) => options?.metadataFields
+    ? { key, value: await get(key), expireTime } : get(key);
+  return { store, lock };
+}
+
+test('a reservation left by a crashed save stops blocking once it expires', async () => {
+  const { store, lock } = storeWithReservation('2026-12-22T06:00:00.000Z');
+  const record = withRequest(null, 'Original');
+  const at = time => () => Date.parse(time);
+  await assert.rejects(makeSaveRecord(store, at('2026-12-22T05:59:59.000Z'))('1', record), /reserve/);
+  assert.equal(await store.get(storageKey('1')), undefined);
+  await makeSaveRecord(store, at('2026-12-22T06:00:01.000Z'))('1', record);
+  assert.deepEqual(await store.get(storageKey('1')), record);
+  assert.equal(store.data.has(lock), false);
+});
+
+test('a failed release does not report a completed save as failed', async () => {
+  const store = fakeKvs();
+  store.delete = async () => { throw new Error('Delete failed'); };
+  const record = withRequest(null, 'Original');
+  await makeSaveRecord(store)('1', record);
+  assert.deepEqual(await store.get(storageKey('1')), record);
+});

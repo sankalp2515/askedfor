@@ -27,8 +27,11 @@ About 10 minutes. You need a Jira Cloud site where you are a site admin (a free 
    - **50 MB** is **Added** with *Value changed: request says 5 MB, ticket says 50 MB* (computed in code,
      not guessed by the AI).
    - Status: *Added lines need a decision*.
-6. Click **Approve** on the 12-month line and **Drop** on the admin email. Status turns to
-   *Approved scope ready for agents* once nothing is waiting.
+6. The 50 MB line contradicts the request, so correct it: edit the Jira description, change that bullet to
+   exactly `Keep files under 5 MB.`, then click **Check again** in the panel. The 5 MB line is now **Asked**.
+   (Dropping the 50 MB line alone would leave agents without the customer's real limit.)
+7. Click **Approve** on the 12-month line and **Drop** on the admin email. Status turns to
+   *Approved scope ready for agents*.
 
 ## 3. Try the agent hand-off (5 minutes)
 
@@ -40,8 +43,7 @@ About 10 minutes. You need a Jira Cloud site where you are a site admin (a free 
    - **Claude Code / any MCP client:** add `https://mcp.atlassian.com/forge/c3f40bc5-af61-41b3-98d7-ec42b332efa4`
      as a remote MCP server and ask `Implement <your issue key>`. The optional
      [skills/askedfor/SKILL.md](../skills/askedfor/SKILL.md) tells the agent to call the tool first.
-3. Expected: `approved` holds the CSV and 12-month lines; `withheld` holds the admin email (`dropped`) and
-   the 50 MB line (`added_not_approved`, unless you approved it).
+3. Expected: `approved` holds the CSV, 12-month and 5 MB lines; `withheld` holds the admin email (`dropped`).
 4. **The key moment:** edit the 12-month line in Jira to `The export covers the last 36 months` and ask
    the agent again **without** opening AskedFor. That line is now withheld as `changed_since_check`, and the
    status is `stale`. Approval does not survive an edit nobody reviewed.
@@ -60,7 +62,9 @@ About 10 minutes. You need a Jira Cloud site where you are a site admin (a free 
 ## Known limits
 
 - English tickets; one AI call checks up to 60 lines.
-- Two people deciding on the same ticket in the same second: the later write wins (the panel re-reads
-  before every save, and shows the current state after any conflict).
+- Two people saving the same ticket at the same moment: one save wins, the other is rejected with a message to
+  refresh and retry.
+- AskedFor does not add back a constraint the ticket lost. The tool returns the original `request` and tells the
+  agent to stop and ask when a limit in it is missing from the approved lines.
 - AskedFor tells agents what is approved. It cannot force an agent to obey; the SKILL.md and the tool's
   `instruction` field ask it to.

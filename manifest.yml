@@ -42,10 +42,6 @@ permissions:
   scopes:
     - read:jira-work
     - storage:app
-  external:
-    fetch:
-      backend:
-        - address: https://generativelanguage.googleapis.com
 app:
   rovo:
     tag: askedfor
