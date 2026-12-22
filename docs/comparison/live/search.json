@@ -1,0 +1,40 @@
+{
+  "issueKey": "ASK-5",
+  "status": "pending",
+  "approved": [
+    {
+      "id": "r-935c3871be3c2a3f",
+      "text": "Given a list of contacts and a query string, return only contacts whose `name` contains the query as a substring, ignoring letter case (e.g., query \"ann\" matches \"Joanna\" and \"ANNE\")."
+    }
+  ],
+  "withheld": [
+    {
+      "id": "r-77cf3ae5b7eb3af4",
+      "text": "Return a new array containing the matching contact objects in their original order; do not mutate the input array or the contact objects.",
+      "why": "added_not_approved"
+    },
+    {
+      "id": "r-2f7d031f039ccfee",
+      "text": "An empty query string (`\"\"`) returns all contacts (as a new array).",
+      "why": "added_not_approved"
+    },
+    {
+      "id": "r-7eedcf59c45f412a",
+      "text": "Match only against the `name` field; leading/trailing whitespace in the query is not trimmed, so `\" ann\"` requires a literal space before \"ann\".",
+      "why": "added_not_approved"
+    },
+    {
+      "id": "r-609e4e283c235d67",
+      "text": "Contacts with a missing, `null`, or non-string `name` are skipped without throwing an error.",
+      "why": "added_not_approved"
+    },
+    {
+      "id": "r-2571b5727ec4704c",
+      "text": "Return an empty array if no contacts match or if the contacts input is not an array.",
+      "why": "added_not_approved"
+    }
+  ],
+  "request": "Filter a list of contacts by a case-insensitive substring of their name.",
+  "checkedAt": "2026-12-22T11:47:34.951Z",
+  "instruction": "Build only the approved lines. Some added lines are waiting for a human decision; do not build them. Compare them with `request` first: if a limit, count, date or format in the request is missing from the approved lines or contradicts them, stop and ask a human before building the affected work. Never promote a withheld line yourself."
+}

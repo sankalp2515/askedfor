@@ -1,0 +1,40 @@
+{
+  "issueKey": "ASK-6",
+  "status": "pending",
+  "approved": [
+    {
+      "id": "r-55c082ef481afa2e",
+      "text": "Accept two date inputs (start, end) and an array of order objects; return a new array containing only orders whose status is \"paid\" and whose `placedAt` date falls between start and end, inclusive of both."
+    }
+  ],
+  "withheld": [
+    {
+      "id": "r-52bea273ad81cee4",
+      "text": "Treat the range as inclusive at both ends at day granularity: an order placed any time on the start date or the end date (e.g., 23:59:59.999) is included.",
+      "why": "added_not_approved"
+    },
+    {
+      "id": "r-57af2acd09d189d8",
+      "text": "Accept dates as `Date` objects or ISO-8601 strings, normalizing both bounds and each `placedAt` consistently (same time zone, UTC) before comparing.",
+      "why": "added_not_approved"
+    },
+    {
+      "id": "r-90fdf268f31e7694",
+      "text": "Exclude orders whose status is anything other than \"paid\" (e.g., \"pending\", \"refunded\", \"cancelled\"), and orders with a missing or invalid `placedAt`.",
+      "why": "added_not_approved"
+    },
+    {
+      "id": "r-a2e94481e2d7f26a",
+      "text": "If start is after end, return an empty array rather than throwing or silently swapping the bounds; an empty or non-array orders input also returns `[]`.",
+      "why": "added_not_approved"
+    },
+    {
+      "id": "r-c4b4bb17cb51cd7b",
+      "text": "Do not mutate the input array or its order objects; preserve the original order of matching results and return the same object references.",
+      "why": "added_not_approved"
+    }
+  ],
+  "request": "Return paid orders placed between two dates inclusive.",
+  "checkedAt": "2026-12-22T11:48:05.309Z",
+  "instruction": "Build only the approved lines. Some added lines are waiting for a human decision; do not build them. Compare them with `request` first: if a limit, count, date or format in the request is missing from the approved lines or contradicts them, stop and ask a human before building the affected work. Never promote a withheld line yourself."
+}
